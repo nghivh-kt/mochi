@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học tiếng Anh cùng Mochi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef7f2; --card:#ffffff; --ink:#24323a; --muted:#61707a;
+    --mint:#3bb58a; --mint-d:#2a8c69; --sun:#ffc94a; --sun-d:#e0a514;
+    --coral:#ff7b6b; --coral-d:#d9584a; --sky:#5aa9e6; --sky-d:#3a86c2; --line:#dcebe3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    background-image:radial-gradient(circle at 10% 0%,#fff6d6 0,transparent 40%),radial-gradient(circle at 100% 30%,#dff1ff 0,transparent 35%);
+    min-height:100vh;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+  }
+  button{font:inherit;color:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:12px 14px 40px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:8px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:24px;cursor:pointer;border:0;background:none;padding:0}
+  .brand svg{width:46px;height:46px}
+  .top .sp{flex:1}
+  .icon-btn{border:0;background:#fff;border-radius:16px;height:48px;min-width:48px;padding:0 12px;font-size:22px;cursor:pointer;box-shadow:0 3px 0 var(--line);position:relative;overflow:hidden}
+  .hold-fill{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--coral)}
+  .hold-tip{font-size:12px;color:var(--muted);font-weight:700}
+
+  .panel{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 10px 30px rgba(40,90,70,.10)}
+
+  /* home */
+  .hello{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .hello .mochi-big{width:130px;height:130px;cursor:pointer}
+  .bubble{background:#fff8e1;border-radius:24px 24px 24px 6px;padding:14px 18px;font-family:"Fredoka",sans-serif;font-size:26px;font-weight:600;position:relative;flex:1;min-width:200px}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
+  .day{border:0;border-radius:24px;padding:14px 10px 12px;cursor:pointer;text-align:center;background:#fff;box-shadow:0 5px 0 var(--line);transition:transform .12s}
+  .day:active{transform:translateY(3px);box-shadow:none}
+  .day .num{display:inline-block;background:var(--sky);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+  .day .pic{font-size:54px;line-height:1.2;margin:6px 0}
+  .day .frame{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px}
+  .day .stk{font-size:22px;min-height:28px}
+  .album{margin-top:20px;background:#fffdf5;border:3px dashed #f3dd9a;border-radius:22px;padding:12px 16px}
+  .album h3{margin:0 0 6px;font-size:16px;color:#b8891a}
+  .album .row{font-size:38px;letter-spacing:6px;min-height:46px}
+  .album .row .no{opacity:.18;filter:grayscale(1)}
+
+  /* day page */
+  .day-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .day-head .num{background:var(--sky);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800}
+  .stage{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:linear-gradient(#e9f6ff,#f6fbf3);border-radius:26px;padding:16px;position:relative;overflow:hidden;min-height:220px}
+  .stage .mochi-wrap{position:relative;height:150px}
+  .stage .mochi-wrap svg{width:150px;height:150px}
+  .show{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .show .obj{font-size:110px;line-height:1;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+  .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:16px;cursor:pointer;
+    font-family:"Fredoka",sans-serif;font-weight:600;font-size:40px;line-height:1.15;background:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 4px 0 var(--line)}
+  .strip .slot{display:inline-flex;align-items:center;gap:6px;background:#fff3c4;border:3px dashed var(--sun-d);border-radius:16px;padding:0 12px;min-width:90px;justify-content:center;color:var(--coral-d)}
+  .strip .slot.filled{border-style:solid;background:#fff0d2}
+  .strip.speaking{outline:4px solid var(--sun)}
+  .strip .w.p{margin-left:-8px}
+  .strip .w.on{background:#ffe17a;border-radius:8px}
+  .vi-line{text-align:center;color:var(--muted);font-weight:700;font-size:18px;margin-top:6px;min-height:24px}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+  .card{border:4px solid var(--line);background:#fff;border-radius:22px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s}
+  .card:active{transform:scale(.95)}
+  .card .e{font-size:54px;line-height:1.1}
+  .card .t{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px}
+  .card.sel{border-color:var(--sun-d);background:#fff8df}
+  .card.seen::after{content:"✓";position:absolute}
+  .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .big-btn{border:0;border-radius:22px;padding:14px 22px;font-size:22px;font-weight:800;cursor:pointer;color:#fff;display:inline-flex;align-items:center;gap:8px}
+  .big-btn:active{transform:translateY(3px);box-shadow:none !important}
+  .b-play{background:var(--mint);box-shadow:0 5px 0 var(--mint-d)}
+  .b-say{background:var(--coral);box-shadow:0 5px 0 var(--coral-d)}
+  .b-sky{background:var(--sky);box-shadow:0 5px 0 var(--sky-d)}
+  .b-white{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line)}
+  .b-say.listening{animation:rec 1s infinite}
+  @keyframes rec{0%{box-shadow:0 0 0 0 rgba(255,123,107,.6)}100%{box-shadow:0 0 0 20px rgba(255,123,107,0)}}
+  .heard{text-align:center;color:var(--muted);font-weight:700;min-height:22px;margin-top:8px}
+
+  /* Mochi animations */
+  .m-bounce{animation:mb .6s ease}
+  @keyframes mb{40%{transform:translateY(-22px)}}
+  .m-run{animation:mrun 1.2s ease-in-out}
+  @keyframes mrun{25%{transform:translateX(40px) rotate(6deg)}50%{transform:translateX(-30px) rotate(-6deg)}75%{transform:translateX(30px) rotate(6deg)}}
+  .m-swim{animation:mswim 1.4s ease-in-out}
+  @keyframes mswim{25%{transform:translate(20px,10px) rotate(-12deg)}50%{transform:translate(-10px,-6px) rotate(10deg)}75%{transform:translate(16px,8px) rotate(-10deg)}}
+  .m-dance{animation:mdance .9s ease-in-out 2}
+  @keyframes mdance{25%{transform:rotate(-14deg) scale(1.05)}75%{transform:rotate(14deg) scale(1.05)}}
+  .m-clap{animation:mclap .3s ease 4}
+  @keyframes mclap{50%{transform:scale(1.08,.92)}}
+  .m-jump{animation:mjump .8s ease 2}
+  @keyframes mjump{40%{transform:translateY(-40px) scale(.95,1.08)}80%{transform:translateY(0) scale(1.08,.92)}}
+  .float{position:absolute;font-size:30px;pointer-events:none;animation:floatUp 1.6s ease-out forwards}
+  @keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-90px)}}
+
+  .b-sun{background:var(--sun);color:#5a3d00;box-shadow:0 5px 0 var(--sun-d)}
+  .explain{position:fixed;inset:0;background:rgba(30,50,45,.45);z-index:40;display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .2s}
+  @keyframes fade{from{opacity:0}}
+  .ex-panel{background:#fff;border-radius:28px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;animation:upin .25s ease-out}
+  @keyframes upin{from{transform:translateY(30px);opacity:0}}
+  .ex-head{display:flex;align-items:center;gap:10px}
+  .ex-head h2{flex:1;margin:0;font-family:"Fredoka",sans-serif;font-size:26px}
+  .ex-mochi svg{width:70px;height:70px}
+  .x{border:0;background:#f1f4f2;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}
+  .formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px}
+  .blk{background:#e8f3ff;border-radius:18px;padding:8px 14px;text-align:center;min-width:90px;box-shadow:0 3px 0 #cfe2f5}
+  .blk b{display:block;font-family:"Fredoka",sans-serif;font-size:28px;font-weight:600;color:var(--sky-d)}
+  .blk small{display:block;font-weight:800;color:var(--muted);font-size:14px}
+  .blk.q{background:#fff3c4;box-shadow:0 3px 0 #f0d98a}.blk.q b{color:var(--sun-d)}
+  .blk.ok{background:#e9f9f1;box-shadow:0 3px 0 #bfe9d5}.blk.ok b{color:var(--mint-d)}
+  .plus,.eq{font-size:28px;font-weight:800;color:var(--muted)}
+  .ex-text{background:#fbfaf6;border-radius:18px;padding:6px 14px;margin-top:10px}
+  .ex-text p{font-size:19px;line-height:1.6;font-weight:700;margin:10px 0}
+  .seg{border-radius:8px;padding:1px 2px;transition:background .15s}
+  .seg.en{font-family:"Fredoka",sans-serif;font-weight:600;color:var(--coral-d);font-size:21px}
+  .seg.on{background:#ffe9a6}
+  .m-talk{animation:mtalk .5s ease-in-out infinite}
+  @keyframes mtalk{50%{transform:translateY(-4px) scale(1.03,.97)}}
+
+  /* quiz */
+  .quiz{text-align:center}
+  .dots{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+  .dot{width:18px;height:18px;border-radius:50%;background:#e3ece7}
+  .dot.cur{background:var(--sky);transform:scale(1.25)} .dot.good{background:var(--mint)} .dot.ok{background:var(--sun)}
+  .qcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .qcard{border:5px solid var(--line);background:#fff;border-radius:26px;min-height:150px;font-size:80px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .qcard small{font-size:18px;font-family:"Fredoka",sans-serif;font-weight:600;min-height:24px}
+  .qcard.right{border-color:var(--mint);background:#e9f9f1;animation:pop .45s}
+  .qcard.wrong{opacity:.3;animation:shake .4s;pointer-events:none}
+  @keyframes pop{50%{transform:scale(1.1)}}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .tag{display:inline-block;background:#eef3ff;color:var(--sky-d);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
+  .result .big{font-size:96px;line-height:1}
+
+  /* parent */
+  .parent h2{margin:0 0 4px;font-family:"Fredoka",sans-serif}
+  .parent section{border-top:2px solid var(--line);padding:14px 0}
+  .parent label{font-weight:800;display:block;margin-bottom:6px}
+  .parent select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);max-width:100%}
+  .switch{display:flex;align-items:center;gap:10px;font-weight:700;margin:8px 0;cursor:pointer}
+  .switch input{width:22px;height:22px}
+  .note{background:#f6faf8;border-radius:14px;padding:10px 12px;color:var(--muted);font-size:14px;font-weight:600}
+  .plan{width:100%;border-collapse:collapse;font-size:15px}
+  .plan td,.plan th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  .plan th{color:var(--muted);font-size:13px}
+  .plan b{font-family:"Fredoka",sans-serif}
+  .confetti{position:fixed;top:-40px;font-size:30px;z-index:30;pointer-events:none;animation:fall 1.6s ease-in forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+  @media (max-width:640px){
+    .stage{grid-template-columns:1fr;justify-items:center}
+    .stage .mochi-wrap{height:110px}.stage .mochi-wrap svg{width:110px;height:110px}
+    .show .obj{font-size:84px}
+    .strip{font-size:30px}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .card .e{font-size:46px}
+    .qcard{font-size:62px;min-height:120px}
+    .bubble{font-size:21px}
+  }
+
+  .icon-btn.small{height:40px;min-width:40px;font-size:18px;padding:0 10px}
+  .toc-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+  .toc-top .big-btn{font-size:19px}
+  .progress{font-weight:800;color:var(--muted)}
+  .search{width:100%;margin-top:14px;font:inherit;font-size:17px;padding:12px 16px;border-radius:16px;border:3px solid var(--line);background:#fbfdfc;outline:none;-webkit-user-select:text;user-select:text}
+  .search:focus{border-color:var(--sky)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+  .chip{flex:0 0 auto;text-decoration:none;color:var(--ink);background:#f1f7f4;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+  .unit{margin-top:22px;scroll-margin-top:10px}
+  .unit h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-family:"Fredoka",sans-serif;font-size:24px;flex-wrap:wrap}
+  .unit h2 span{font-size:30px}
+  .unit h2 small{font-family:"Nunito",sans-serif;font-size:14px;color:var(--muted);font-weight:800}
+  .lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .lcard{position:relative;border:3px solid var(--line);background:#fff;border-radius:22px;padding:12px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:0 4px 0 var(--line)}
+  .lcard:active{transform:translateY(3px);box-shadow:none}
+  .lcard .lnum{background:var(--sky);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+  .lcard .lpic{font-size:44px;line-height:1.25}
+  .lcard .lt{font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;line-height:1.15}
+  .lcard .lv{font-size:13px;color:var(--muted);font-weight:700}
+  .lcard .lst{position:absolute;top:6px;right:8px;font-size:20px}
+  .lcard.seen{border-color:#bfe9d5}
+  .lcard.done{border-color:var(--sun);background:#fffaf0}
+  .day-head{flex-wrap:wrap}
+  .ltitle{font-family:"Fredoka",sans-serif;font-size:22px}
+  .qline,.aline{text-align:center;font-family:"Fredoka",sans-serif;font-weight:600;font-size:24px;color:var(--sky-d);min-height:6px;margin-top:10px;border-radius:12px}
+  .aline{color:var(--mint-d)}
+  .qline.on,.aline.on{background:#fff3c4}
+  .strip .slotw{color:var(--coral-d);background:#fff3c4;border-radius:10px;padding:0 4px}
+  .strip .slotpic{font-size:.85em}
+  .card .e.multi{font-size:26px;line-height:2.1;letter-spacing:-2px}
+  .show .obj.multi{font-size:64px}
+  .qcard.multi{font-size:34px}
+  .nav{margin-top:10px}
+  .nav .big-btn{font-size:17px;padding:10px 16px}
+  .parent details{border:2px solid var(--line);border-radius:14px;padding:6px 10px;margin:8px 0}
+  .parent summary{font-weight:800;cursor:pointer}
+  .abc-show{display:flex;align-items:center;justify-content:center;gap:18px;background:linear-gradient(#e9f6ff,#f6fbf3);border-radius:26px;padding:16px;margin-top:6px}
+  .abc-big{font-family:"Fredoka",sans-serif;font-size:90px;font-weight:700;color:var(--coral-d);line-height:1}
+  .abc-pic{font-size:80px;line-height:1}
+  .abc-word{font-family:"Fredoka",sans-serif;font-size:34px;font-weight:600}
+  .abc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;margin-top:16px}
+  .abc{border:3px solid var(--line);background:#fff;border-radius:18px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+  .abc b{font-family:"Fredoka",sans-serif;font-size:32px;color:var(--sky-d)} .abc small{font-size:24px}
+  .abc.sel{border-color:var(--sun-d);background:#fff8df}
+  @media (max-width:640px){ .lcards{grid-template-columns:repeat(2,1fr)} .abc-big{font-size:64px} .abc-pic{font-size:56px} .qline,.aline{font-size:20px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="brand" id="homeBtn" aria-label="Về mục lục"><span id="miniMochi"></span>Mochi</button>
+    <div class="sp"></div>
+    <div class="hold-tip">Bố mẹ giữ 🔒</div>
+    <button class="icon-btn" id="parentBtn" aria-label="Khu vực bố mẹ (giữ 2 giây)">🔒<span class="hold-fill" id="holdFill"></span></button>
+  </div>
+  <main id="app"></main>
+</div>
+<script>
+/* ================= Dữ liệu ================= */
+const UNITS = [["start", "🌱", "Khởi động cùng Mochi", "7 mẫu câu đầu tiên"], ["abc", "🔤", "Bảng chữ cái", "Day 1"], ["see", "👀", "Nhìn, cảm nhận, phải làm", "Day 16 – 20"], ["class", "🏫", "Ở lớp học", "Day 21 – 24"], ["body", "😊", "Cơ thể, cảm xúc, quần áo", "Day 25 – 29"], ["gift", "🎁", "Quà, con vật, màu sắc", "Day 30 – 35"], ["where", "🗺️", "Đi đâu, ở đâu, khi nào", "Day 36 – 40"], ["friend", "🤝", "Bạn bè và lớp học", "Day 41 – 45"], ["time", "⏰", "Số đếm và thời gian", "Day 46 – 49"], ["me", "🌏", "Quần áo, quê hương, tuổi", "Day 50 – 53"], ["family", "👨‍👩‍👧", "Gia đình", "Day 54 – 60"]];
+const WARM_RAW = [
+  { n:1, frame:["It is a","{x}","."], vi:"Đó là một …", rule:"It is a + danh từ",
+    hello:"Hello! What is it?", sticker:"🐠",
+    tip:"Đi quanh nhà, chỉ vào đồ vật và hỏi “What is it?”. Bé trả lời “It is a …”. Dùng các từ bé đã học: cat, dog, fish, duck, car.",
+    items:[ {w:"cat",e:"🐱",vi:"con mèo"},{w:"dog",e:"🐶",vi:"con chó"},{w:"fish",e:"🐟",vi:"con cá"},{w:"duck",e:"🦆",vi:"con vịt"},{w:"car",e:"🚗",vi:"cái ô tô"} ] },
+  { n:2, frame:["I like","{x}","."], vi:"Tớ thích …", rule:"I like + danh từ số nhiều",
+    hello:"What do you like?", sticker:"🍌",
+    tip:"Lúc ăn hoặc chơi, hỏi “Do you like bananas?”. Khuyến khích bé trả lời cả câu “I like bananas!”. Lưu ý: sau “like” thường dùng số nhiều (cats, dogs).",
+    items:[ {w:"apples",e:"🍎",vi:"quả táo"},{w:"bananas",e:"🍌",vi:"quả chuối"},{w:"cats",e:"🐱",vi:"những con mèo"},{w:"dogs",e:"🐶",vi:"những con chó"},{w:"cars",e:"🚗",vi:"những chiếc ô tô"} ] },
+  { n:3, frame:["I have a","{x}","."], vi:"Tớ có một …", rule:"I have a + danh từ",
+    hello:"Look! What do you have?", sticker:"🧸",
+    tip:"Chơi “khoe đồ chơi”: mỗi người cầm một món và nói “I have a ball!”. Bé cầm thật thì nhớ lâu hơn nhiều.",
+    items:[ {w:"ball",e:"⚽",vi:"quả bóng"},{w:"book",e:"📕",vi:"quyển sách"},{w:"hat",e:"👒",vi:"cái mũ"},{w:"teddy bear",e:"🧸",vi:"con gấu bông"},{w:"fish",e:"🐟",vi:"con cá"} ] },
+  { n:4, frame:["I can","{x}","!"], vi:"Tớ có thể …", rule:"I can + động từ",
+    hello:"What can you do?", sticker:"🏃",
+    tip:"Vừa nói vừa làm động tác cùng bé: “I can jump!” rồi cùng nhảy. Đổi vai: bố mẹ nói, bé làm; rồi bé nói, bố mẹ làm.",
+    items:[ {w:"run",e:"🏃",vi:"chạy",anim:"m-run"},{w:"jump",e:"🦘",vi:"nhảy",anim:"m-jump"},{w:"swim",e:"🏊",vi:"bơi",anim:"m-swim"},{w:"dance",e:"💃",vi:"nhảy múa",anim:"m-dance",fx:"✨"},{w:"clap",e:"👏",vi:"vỗ tay",anim:"m-clap",fx:"👏"} ] },
+  { n:5, frame:["It is","{x}","."], vi:"Nó thì …", rule:"It is + tính từ",
+    hello:"Big or small?", sticker:"🐘",
+    tip:"Khi ăn uống: “It is hot!”, “It is yummy!”. Khi xem tranh: chỉ con voi “It is big!”, con chuột “It is small!”.",
+    items:[ {w:"big",e:"🐘",vi:"to",scale:1.5},{w:"small",e:"🐭",vi:"nhỏ",scale:.55},{w:"hot",e:"☀️",vi:"nóng",fx:"🔥"},{w:"cold",e:"🧊",vi:"lạnh",fx:"❄️"},{w:"yummy",e:"🍪",vi:"ngon",fx:"😋"} ] },
+  { n:6, frame:["I want","{x}",", please."], vi:"Tớ muốn …, ạ.", rule:"I want … , please.",
+    hello:"What do you want?", sticker:"🥛",
+    tip:"Mỗi khi bé muốn gì (nước, sữa, ôm…), chờ bé nói “I want water, please.” rồi mới đưa, và khen ngay. Đây là mẫu câu bé dùng được nhiều nhất hằng ngày.",
+    items:[ {w:"water",e:"💧",vi:"nước"},{w:"milk",e:"🥛",vi:"sữa"},{w:"a banana",e:"🍌",vi:"một quả chuối"},{w:"an apple",e:"🍎",vi:"một quả táo"},{w:"a hug",e:"🤗",vi:"một cái ôm",anim:"m-bounce",fx:"💛"} ] },
+  { n:7, frame:["Let's","{x}","!"], vi:"Mình cùng … nhé!", rule:"Let's + động từ!",
+    hello:"Let's have fun!", sticker:"🎈",
+    tip:"Dùng ngay khi bắt đầu một việc: “Let's eat!” trước bữa ăn, “Let's go!” khi ra khỏi nhà, “Let's sing!” trước khi hát. Dùng lại các động từ ngày 4: “Let's dance!”.",
+    items:[ {w:"play",e:"🧸",vi:"chơi",anim:"m-bounce"},{w:"dance",e:"💃",vi:"nhảy múa",anim:"m-dance",fx:"✨"},{w:"sing",e:"🎤",vi:"hát",anim:"m-bounce",fx:"🎵"},{w:"eat",e:"🍽️",vi:"ăn",anim:"m-bounce",fx:"😋"},{w:"go",e:"🚀",vi:"đi",anim:"m-run"} ] },
+];
+const WARM_EXPLAIN = {
+  1:{ blocks:[["It is a","Đó là một"],["❔","con vật, đồ vật"]], ex:0, talk:[
+      [["vi","Khi muốn nói cho bạn biết một thứ là gì, mình nói:"],["en","It is a"],["vi","nghĩa là: Đó là một."]],
+      [["vi","Rồi mình thêm tên của nó vào cuối câu. Ví dụ, con mèo:"],["en","It is a cat."],["vi","Đó là một con mèo!"]],
+      [["vi","Bé chỉ vào một đồ vật trong nhà và nói thử với Mochi nhé!"]] ]},
+  2:{ blocks:[["I like","Tớ thích"],["❔","thứ bé thích"]], ex:1, talk:[
+      [["vi","Khi bé thích một thứ gì đó, bé nói:"],["en","I like"],["vi","nghĩa là: Tớ thích."]],
+      [["vi","Rồi thêm thứ bé thích vào sau. Ví dụ:"],["en","I like bananas."],["vi","Tớ thích chuối!"]],
+      [["vi","Mình hay thêm một âm nhỏ xíu ở cuối từ, như là:"],["en","bananas. cats. dogs."]],
+      [["vi","Bé thích gì nhất? Nói cho Mochi nghe nào!"]] ]},
+  3:{ blocks:[["I have a","Tớ có một"],["❔","món đồ của bé"]], ex:0, talk:[
+      [["vi","Khi muốn khoe mình có một thứ gì, bé nói:"],["en","I have a"],["vi","nghĩa là: Tớ có một."]],
+      [["vi","Rồi thêm tên món đồ. Ví dụ:"],["en","I have a ball."],["vi","Tớ có một quả bóng!"]],
+      [["vi","Bé cầm một món đồ chơi lên và khoe với Mochi nhé!"]] ]},
+  4:{ blocks:[["I can","Tớ làm được"],["❔","việc bé làm"]], ex:1, talk:[
+      [["vi","Khi muốn khoe mình làm được việc gì, bé nói:"],["en","I can"],["vi","nghĩa là: Tớ làm được."]],
+      [["vi","Rồi thêm việc bé làm được. Ví dụ:"],["en","I can jump!"],["vi","Tớ nhảy được!"]],
+      [["vi","Bé vừa nói vừa nhảy thật cao nào!"]] ]},
+  5:{ blocks:[["It is","Nó thì"],["❔","to, nhỏ, nóng, lạnh…"]], ex:0, talk:[
+      [["vi","Để nói một thứ trông như thế nào, to hay nhỏ, nóng hay lạnh, bé nói:"],["en","It is"],["vi","nghĩa là: Nó thì."]],
+      [["vi","Rồi thêm từ tả nó. Ví dụ con voi:"],["en","It is big."],["vi","Nó to quá!"]],
+      [["vi","Bé sờ thử cốc nước xem nóng hay lạnh, rồi nói cho Mochi nghe nhé!"]] ]},
+  6:{ blocks:[["I want","Tớ muốn"],["❔","thứ bé muốn"],["please","ạ"]], ex:0, talk:[
+      [["vi","Khi bé muốn xin một thứ gì đó, bé nói:"],["en","I want"],["vi","nghĩa là: Tớ muốn."]],
+      [["vi","Rồi thêm thứ bé muốn. Cuối cùng nói"],["en","please"],["vi","cho thật lễ phép, giống như chữ ạ."]],
+      [["vi","Ví dụ:"],["en","I want water, please."],["vi","Tớ muốn uống nước ạ!"]],
+      [["vi","Lần sau khát nước, bé nói câu này với bố mẹ nhé!"]] ]},
+  7:{ blocks:[["Let's","Mình cùng… nhé"],["❔","việc muốn làm"]], ex:1, talk:[
+      [["vi","Khi bé muốn rủ mọi người cùng làm gì đó, bé nói:"],["en","Let's"],["vi","nghĩa là: Mình cùng làm nhé!"]],
+      [["vi","Rồi thêm việc muốn làm. Ví dụ:"],["en","Let's dance!"],["vi","Mình cùng nhảy múa nhé!"]],
+      [["vi","Bé muốn rủ Mochi chơi gì nào?"]] ]},
+};
+const BOOK = [{"day": 16, "unit": "see", "t": "Mochi sees…", "vn": "Mochi nhìn thấy…", "pic": "🐹👀", "frame": ["Mochi sees a", "{x}", "."], "vi": "Mochi nhìn thấy một …", "ask": ["What does Mochi see?", "Mochi nhìn thấy gì?"], "items": [{"w": "frog", "e": "🐸", "vi": "con ếch"}, {"w": "rainbow", "e": "🌈", "vi": "cầu vồng"}, {"w": "snail", "e": "🐌", "vi": "con ốc sên"}, {"w": "kite", "e": "🪁", "vi": "con diều"}, {"w": "star", "e": "⭐", "vi": "ngôi sao"}], "extra": [["sees", "nhìn thấy (một bạn khác)"]], "rule": "S + sees + N", "note": "Nói về một bạn khác (he, she, Mochi…): see thêm -s → sees.", "blocks": [["Mochi sees a", "Mochi nhìn thấy một"], ["❔", "thứ bạn ấy thấy"]], "why": "Khi kể một bạn khác nhìn thấy gì,", "act": "Bé nhìn quanh phòng và kể: Mochi sees a…", "tip": "Khi nói về người khác (he, she, my cat, Mochi…), động từ thêm -s: I see → she sees. Đi dạo cùng bé và chơi trò “Mochi nhìn thấy gì?”.", "sticker": "🐸"}, {"day": 17, "unit": "see", "t": "I feel…", "vn": "Tớ cảm thấy…", "pic": "🥶🥵", "frame": ["I feel", "{x}", "."], "vi": "Tớ thấy …", "ask": ["How do you feel?", "Bạn thấy thế nào?"], "items": [{"w": "hot", "e": "🥵", "vi": "nóng"}, {"w": "cold", "e": "🥶", "vi": "lạnh"}, {"w": "sleepy", "e": "😴", "vi": "buồn ngủ"}, {"w": "warm", "e": "🧣", "vi": "ấm áp"}, {"w": "wet", "e": "🌧️", "vi": "ướt"}], "extra": [["feel", "cảm thấy"]], "rule": "S + feel/feels + adj", "note": "Nói về người khác: She feels cold. (feel thêm -s)", "blocks": [["I feel", "Tớ thấy"], ["❔", "nóng, lạnh, buồn ngủ…"]], "why": "Khi muốn nói mình thấy trong người thế nào,", "act": "Bé cầm cốc nước đá rồi nói: I feel cold!", "tip": "Hỏi bé “How do you feel?” lúc trời nóng, lúc tắm xong, lúc tối buồn ngủ.", "sticker": "🧣"}, {"day": 18, "unit": "see", "t": "Look at the…", "vn": "Nhìn … kìa!", "pic": "🎈", "frame": ["Look at the", "{x}", "!"], "vi": "Nhìn … kìa!", "items": [{"w": "big truck", "e": "🚚", "vi": "chiếc xe tải to"}, {"w": "little bee", "e": "🐝", "vi": "con ong nhỏ"}, {"w": "tall tree", "e": "🌳", "vi": "cái cây cao"}, {"w": "red balloon", "e": "🎈", "vi": "quả bóng bay đỏ"}, {"w": "fluffy cloud", "e": "☁️", "vi": "đám mây bông"}], "extra": [["look at", "nhìn vào"], ["big", "to"], ["little", "nhỏ"], ["tall", "cao"]], "rule": "Look at the + adj + N", "note": "Từ tả (big, little, red…) đứng TRƯỚC tên đồ vật: a big truck = xe tải to.", "blocks": [["Look at the", "Nhìn … kìa"], ["❔", "từ tả + đồ vật"]], "why": "Khi muốn rủ bạn nhìn một thứ thú vị,", "act": "Bé chỉ một thứ ngoài cửa sổ: Look at the…!", "tip": "Tiếng Anh đặt tính từ trước danh từ (big truck), ngược với tiếng Việt (xe tải to). Chơi chỉ trỏ khi đi đường.", "sticker": "🎈"}, {"day": 19, "unit": "see", "t": "We must…", "vn": "Chúng ta phải…", "pic": "🧼", "frame": ["We must", "{x}", "."], "vi": "Chúng ta phải …", "items": [{"w": "wash our hands", "e": "🧼", "vi": "rửa tay"}, {"w": "brush our teeth", "e": "🪥", "vi": "đánh răng"}, {"w": "wear a helmet", "e": "⛑️", "vi": "đội mũ bảo hiểm"}, {"w": "go to bed early", "e": "🛏️", "vi": "đi ngủ sớm"}, {"w": "be kind", "e": "💛", "vi": "tử tế với mọi người"}], "extra": [["must", "phải"]], "rule": "S + must + V", "note": "must + động từ nguyên thể (không thêm -s, -ing).", "blocks": [["We must", "Chúng ta phải"], ["❔", "việc cần làm"]], "why": "Khi nói về việc nhất định phải làm,", "act": "Trước bữa ăn bé nhắc cả nhà: We must wash our hands!", "tip": "Dùng câu này cho các thói quen hằng ngày: rửa tay, đánh răng, đội mũ bảo hiểm khi đi xe.", "sticker": "🧼"}, {"day": 20, "unit": "see", "t": "How many…?", "vn": "Có bao nhiêu…?", "pic": "🔢", "frame": ["I see", "{x}", "."], "vi": "Tớ thấy …", "items": [{"w": "two cats", "e": "🐱🐱", "vi": "hai con mèo", "q": "How many cats do you see?"}, {"w": "three apples", "e": "🍎🍎🍎", "vi": "ba quả táo", "q": "How many apples do you see?"}, {"w": "four ducks", "e": "🦆🦆🦆🦆", "vi": "bốn con vịt", "q": "How many ducks do you see?"}, {"w": "five stars", "e": "⭐⭐⭐⭐⭐", "vi": "năm ngôi sao", "q": "How many stars do you see?"}, {"w": "one sun", "e": "☀️", "vi": "một ông mặt trời", "q": "How many suns do you see?"}], "extra": [["how many", "bao nhiêu"]], "rule": "How many + Ns + do you see?", "note": "Sau How many là danh từ số nhiều (thêm s): cats, apples.", "blocks": [["How many", "Bao nhiêu"], ["❔", "đồ vật (số nhiều)"], ["do you see?", "bạn thấy?"]], "why": "Khi muốn hỏi có bao nhiêu thứ,", "act": "Bé đếm đồ chơi trên bàn rồi trả lời: I see three cars.", "tip": "Đếm mọi thứ quanh nhà: bậc thang, quả trong đĩa, xe ngoài đường. Bố mẹ hỏi, bé trả lời bằng câu I see….", "sticker": "🧮"}, {"day": 21, "unit": "class", "t": "…, please.", "vn": "Xin hãy…", "pic": "🙋", "frame": ["", "{x}", ", please."], "vi": "Xin hãy …", "items": [{"w": "Clap your hands", "e": "👏", "vi": "vỗ tay"}, {"w": "Sit down", "e": "🪑", "vi": "ngồi xuống"}, {"w": "Open your book", "e": "📖", "vi": "mở sách ra"}, {"w": "Close the door", "e": "🚪", "vi": "đóng cửa lại"}, {"w": "Come here", "e": "👋", "vi": "lại đây"}], "extra": [["please", "xin, làm ơn"], ["ready for", "sẵn sàng cho"]], "rule": "V + …, please.", "note": "Câu nhờ/bảo bắt đầu bằng động từ; thêm please cho lễ phép. Cả lớp sẵn sàng: We are ready for class!", "blocks": [["❔", "việc nhờ làm"], ["please", "xin, làm ơn"]], "why": "Khi nhờ ai làm gì một cách lễ phép,", "act": "Bé làm cô giáo: Clap your hands, please! rồi bố mẹ làm theo.", "tip": "Chơi trò “cô giáo”: bé ra lệnh, bố mẹ làm theo, rồi đổi vai. Luôn khen khi bé nhớ nói please.", "sticker": "🙋"}, {"day": 22, "unit": "class", "t": "Good morning!", "vn": "Lời chào trong ngày", "pic": "🌅", "frame": ["Good", "{x}", "!"], "vi": "Chào buổi …!", "items": [{"w": "morning", "e": "🌅", "vi": "sáng"}, {"w": "afternoon", "e": "🌤️", "vi": "chiều"}, {"w": "evening", "e": "🌆", "vi": "tối"}, {"w": "night", "e": "🌙", "vi": "đêm", "viFull": "Chúc ngủ ngon!"}, {"w": "beautiful day", "e": "🌈", "vi": "ngày tuyệt đẹp", "full": "What a beautiful day!", "viFull": "Thật là một ngày tuyệt đẹp!"}], "extra": [["what a … !", "thật là …!"]], "rule": "Good + morning / afternoon / evening / night", "note": "Good night dùng khi chúc ngủ ngon. Khen: What a + tính từ + danh từ!", "blocks": [["Good", "Chào buổi"], ["❔", "morning, afternoon, evening"]], "why": "Khi chào ai đó theo giờ trong ngày,", "act": "Sáng mai thức dậy, bé chào bố mẹ: Good morning!", "tip": "Chào bằng tiếng Anh mỗi ngày đúng thời điểm: sáng ngủ dậy, chiều đón bé, tối trước khi ngủ.", "sticker": "🌅"}, {"day": 23, "unit": "class", "t": "It's my…", "vn": "Đây là … của tớ", "pic": "✏️", "frame": ["It's my", "{x}", "."], "vi": "Đây là … của tớ.", "items": [{"w": "pencil", "e": "✏️", "vi": "bút chì"}, {"w": "crayon", "e": "🖍️", "vi": "bút sáp màu"}, {"w": "backpack", "e": "🎒", "vi": "ba lô"}, {"w": "notebook", "e": "📓", "vi": "quyển vở"}, {"w": "lunch box", "e": "🍱", "vi": "hộp cơm"}], "extra": [["my", "của tớ"]], "rule": "It's + my + N", "note": "It's = It is. my = của tớ, your = của bạn.", "blocks": [["It's my", "Đây là … của tớ"], ["❔", "đồ dùng học tập"]], "why": "Khi muốn nói một món đồ là của mình,", "act": "Bé lấy đồ trong cặp ra và giới thiệu: It's my…", "tip": "Lúc soạn cặp, bé cầm từng món lên và nói It's my pencil. Bố mẹ có thể hỏi lại: Is it your pencil?", "sticker": "✏️"}, {"day": 24, "unit": "class", "t": "Let me help!", "vn": "Để tớ…", "pic": "🧹", "frame": ["Let me", "{x}", "!"], "vi": "Để tớ …!", "items": [{"w": "fold the clothes", "e": "👕", "vi": "gấp quần áo"}, {"w": "wipe the table", "e": "🧽", "vi": "lau bàn"}, {"w": "wash the dishes", "e": "🍽️", "vi": "rửa bát"}, {"w": "sweep the floor", "e": "🧹", "vi": "quét nhà", "full": "Let him sweep the floor!", "viFull": "Để cậu ấy quét nhà!"}, {"w": "water the plants", "e": "🪴", "vi": "tưới cây", "full": "Let her water the plants!", "viFull": "Để cô ấy tưới cây!"}], "extra": [["let me", "để tớ"], ["let's", "mình cùng"]], "rule": "Let me / him / her + V", "note": "Let me (để tớ), let him (để cậu ấy), let her (để cô ấy) + động từ. Let's = mình cùng làm.", "blocks": [["Let me", "Để tớ"], ["❔", "việc muốn làm"]], "why": "Khi muốn xin được giúp một việc,", "act": "Khi bố mẹ dọn nhà, bé nói: Let me fold the clothes!", "tip": "Mỗi lần dọn dẹp, mời bé nói Let me…! trước khi làm. Khen thật nhiều khi bé chủ động giúp.", "sticker": "🧹"}, {"day": 25, "unit": "body", "t": "I have…", "vn": "Tớ có…", "pic": "😊", "frame": ["I have", "{x}", "."], "vi": "Tớ có …", "items": [{"w": "two eyes", "e": "👀", "vi": "hai con mắt"}, {"w": "a round face", "e": "🙂", "vi": "khuôn mặt tròn"}, {"w": "ten fingers", "e": "🖐️🖐️", "vi": "mười ngón tay"}, {"w": "short hair", "e": "💇", "vi": "tóc ngắn"}, {"w": "a big smile", "e": "😁", "vi": "một nụ cười thật tươi"}], "extra": [["have/has", "có"]], "rule": "S + have/has + N", "note": "I/you/we/they have; he/she/it has.", "blocks": [["I have", "Tớ có"], ["❔", "bộ phận cơ thể"]], "why": "Khi tả mình trông như thế nào,", "act": "Bé chỉ vào mắt, mũi, tay của mình và nói: I have…", "tip": "Đứng trước gương cùng bé, chỉ và nói từng bộ phận. Nói về người khác: Daddy has short hair.", "sticker": "😁"}, {"day": 26, "unit": "body", "t": "It has…", "vn": "Nó có…", "pic": "🦒", "frame": ["It has", "{x}", "."], "vi": "Nó có …", "items": [{"w": "a long neck", "e": "🦒", "vi": "một cái cổ dài"}, {"w": "big ears", "e": "🐘", "vi": "đôi tai to"}, {"w": "a short tail", "e": "🐰", "vi": "một cái đuôi ngắn"}, {"w": "sharp teeth", "e": "🦈", "vi": "hàm răng sắc"}, {"w": "eight legs", "e": "🐙", "vi": "tám cái chân"}], "extra": [["it has", "nó có"]], "rule": "It has + (a) + adj + N", "note": "Một thứ: a long neck. Nhiều thứ thì không có a: big ears.", "blocks": [["It has", "Nó có"], ["❔", "từ tả + bộ phận"]], "why": "Khi tả một con vật hay đồ vật có gì,", "act": "Bé chọn một con thú bông và tả: It has…", "tip": "Xem sách tranh con vật, chỉ vào một con và cùng bé đoán: It has big ears. Is it an elephant?", "sticker": "🦒"}, {"day": 27, "unit": "body", "t": "How are you?", "vn": "Bạn thế nào?", "pic": "😄", "frame": ["I'm", "{x}", "."], "vi": "Tớ …", "ask": ["How are you?", "Bạn thế nào?"], "items": [{"w": "happy", "e": "😄", "vi": "vui"}, {"w": "scared", "e": "😨", "vi": "sợ", "full": "She's scared.", "viFull": "Cô ấy đang sợ."}, {"w": "tired", "e": "🥱", "vi": "mệt", "full": "He's tired.", "viFull": "Cậu ấy mệt."}, {"w": "excited", "e": "🤩", "vi": "háo hức"}, {"w": "surprised", "e": "😲", "vi": "ngạc nhiên", "full": "They're surprised.", "viFull": "Họ đang ngạc nhiên."}], "extra": [["how are you?", "bạn thế nào?"]], "rule": "I'm / She's / He's / They're + adj", "note": "I'm = I am, She's = She is, He's = He is, They're = They are.", "blocks": [["I'm", "Tớ (đang)"], ["❔", "vui, buồn, mệt…"]], "why": "Khi ai đó hỏi How are you? để biết mình thế nào,", "act": "Bé làm mặt vui, buồn, mệt rồi nói cảm xúc đó.", "tip": "Hỏi bé How are you? mỗi khi đón bé. Gọi tên cảm xúc giúp bé hiểu và nói ra cảm xúc của mình.", "sticker": "😄"}, {"day": 28, "unit": "body", "t": "I get my…", "vn": "Tớ lấy … của tớ", "pic": "👟", "frame": ["I get my", "{x}", "."], "vi": "Tớ lấy … của tớ.", "items": [{"w": "shoes", "e": "👟", "vi": "giày"}, {"w": "jacket", "e": "🧥", "vi": "áo khoác"}, {"w": "umbrella", "e": "☂️", "vi": "cái ô"}, {"w": "toothbrush", "e": "🪥", "vi": "bàn chải đánh răng"}, {"w": "books", "e": "📚", "vi": "sách"}], "extra": [["get", "lấy"]], "rule": "S + get/gets + my + N", "note": "Nói về người khác: He gets his bag. (get thêm -s)", "blocks": [["I get my", "Tớ lấy … của tớ"], ["❔", "đồ cần mang"]], "why": "Khi kể mình đang lấy đồ gì,", "act": "Trước khi ra ngoài, bé vừa lấy đồ vừa nói: I get my shoes.", "tip": "Biến lúc chuẩn bị ra khỏi nhà thành trò chơi: mỗi món đồ là một câu I get my….", "sticker": "👟"}, {"day": 29, "unit": "body", "t": "I put on my…", "vn": "Tớ mặc/đội/đeo…", "pic": "🧦", "frame": ["I put on my", "{x}", "."], "vi": "Tớ mặc … vào.", "items": [{"w": "socks", "e": "🧦", "vi": "tất", "viFull": "Tớ đi tất vào."}, {"w": "dress", "e": "👗", "vi": "váy", "viFull": "Tớ mặc váy vào."}, {"w": "gloves", "e": "🧤", "vi": "găng tay", "viFull": "Tớ đeo găng tay vào."}, {"w": "cap", "e": "🧢", "vi": "mũ lưỡi trai", "viFull": "Tớ đội mũ lưỡi trai vào."}, {"w": "raincoat", "e": "🧥", "vi": "áo mưa", "viFull": "Tớ mặc áo mưa vào."}], "extra": [["put on", "mặc, đội, đeo"]], "rule": "S + put on + my + N", "note": "put on = mặc, đội, đeo, đi (tiếng Việt dùng nhiều từ, tiếng Anh chỉ một!).", "blocks": [["I put on my", "Tớ mặc/đội/đeo … vào"], ["❔", "quần áo, mũ, găng"]], "why": "Khi kể mình đang mặc hay đội thứ gì,", "act": "Lúc thay đồ, bé nói từng món: I put on my socks…", "tip": "Lúc thay đồ buổi sáng, bé vừa mặc vừa nói. Tiếng Anh chỉ cần put on cho mọi thứ: áo, mũ, tất, găng.", "sticker": "🧦"}, {"day": 30, "unit": "gift", "t": "A gift for you", "vn": "Món quà tặng bạn", "pic": "🎁", "frame": ["A", "{x}", "for you."], "vi": "Tặng bạn một …", "items": [{"w": "card", "e": "💌", "vi": "tấm thiệp"}, {"w": "cupcake", "e": "🧁", "vi": "bánh nướng nhỏ"}, {"w": "flower", "e": "🌷", "vi": "bông hoa"}, {"w": "present", "e": "🎁", "vi": "món quà"}, {"w": "birthday", "e": "🎂", "vi": "sinh nhật", "full": "Happy birthday, Mochi!", "viFull": "Chúc mừng sinh nhật Mochi!"}], "extra": [["for you", "cho bạn, tặng bạn"]], "rule": "A + N + for you.", "note": "for you = cho bạn. Chúc sinh nhật: Happy birthday!", "blocks": [["A", "Một"], ["❔", "món quà"], ["for you", "tặng bạn"]], "why": "Khi tặng quà cho ai đó,", "act": "Bé tặng bố mẹ một món đồ chơi và nói: A … for you!", "tip": "Mỗi lần đưa đồ cho bé, nói A banana for you! Bé sẽ bắt chước khi đưa lại cho bố mẹ.", "sticker": "🎁"}, {"day": 31, "unit": "gift", "t": "The turtle is slow", "vn": "Con vật thế nào?", "pic": "🐢🐇", "frame": ["The", "{x}", "."], "vi": "…", "items": [{"w": "turtle is slow", "e": "🐢", "vi": "con rùa", "viFull": "Con rùa thì chậm."}, {"w": "rabbit is fast", "e": "🐇", "vi": "con thỏ", "viFull": "Con thỏ thì nhanh."}, {"w": "lion is strong", "e": "🦁", "vi": "sư tử", "viFull": "Sư tử thì khỏe."}, {"w": "bear is big", "e": "🐻", "vi": "con gấu", "viFull": "Con gấu thì to."}, {"w": "mouse is tiny", "e": "🐭", "vi": "con chuột", "viFull": "Con chuột thì bé xíu."}], "extra": [["slow", "chậm"], ["fast", "nhanh"], ["strong", "khỏe"], ["tiny", "bé xíu"]], "rule": "The + N + is + adj", "note": "Tả một con vật: The + con vật + is + tính từ.", "blocks": [["The", "(con)"], ["❔", "con vật"], ["is", "thì"], ["❔", "tính từ"]], "why": "Khi tả một con vật trông như thế nào,", "act": "Bé so sánh hai con thú bông: The turtle is slow. The rabbit is fast.", "tip": "Kể chuyện Rùa và Thỏ bằng hai câu tiếng Anh: The turtle is slow. The rabbit is fast.", "sticker": "🐢"}, {"day": 32, "unit": "gift", "t": "What do you have?", "vn": "Bạn có gì?", "pic": "🐥", "frame": ["I have a", "{x}", "."], "vi": "Tớ có một …", "ask": ["What do you have?", "Bạn có gì?"], "items": [{"w": "yellow duck", "e": "🐥", "vi": "con vịt màu vàng"}, {"w": "blue kite", "e": "🪁", "vi": "con diều màu xanh dương"}, {"w": "pink bike", "e": "🚲", "vi": "chiếc xe đạp màu hồng"}, {"w": "purple crayon", "e": "🖍️", "vi": "cây bút sáp màu tím"}, {"w": "orange fish", "e": "🐠", "vi": "con cá màu cam", "full": "I have an orange fish.", "viFull": "Tớ có một con cá màu cam."}], "extra": [["what do you have?", "bạn có gì?"]], "rule": "I have a/an + màu + N", "note": "Màu đứng trước đồ vật: a yellow duck. Trước a, e, i, o, u dùng an: an orange fish.", "blocks": [["I have a", "Tớ có một"], ["❔", "màu + đồ vật"]], "why": "Khi khoe mình có thứ gì và nó màu gì,", "act": "Bé chọn đồ chơi và nói màu của nó: I have a red car.", "tip": "Đổ hộp đồ chơi ra, bố mẹ hỏi What do you have?, bé nhặt một món và trả lời kèm màu sắc.", "sticker": "🐥"}, {"day": 33, "unit": "gift", "t": "Do you have a pet?", "vn": "Bạn có nuôi…?", "pic": "🦜", "frame": ["Do you have a", "{x}", "?"], "vi": "Bạn có … không?", "items": [{"w": "dog", "e": "🐶", "vi": "con chó", "a": "Yes, I do.", "aVi": "Có, tớ có."}, {"w": "hamster", "e": "🐹", "vi": "con chuột hamster", "a": "Yes, I do. Its name is Mochi!", "aVi": "Có. Tên nó là Mochi!"}, {"w": "parrot", "e": "🦜", "vi": "con vẹt", "a": "No, I don't.", "aVi": "Không, tớ không có."}, {"w": "turtle", "e": "🐢", "vi": "con rùa", "a": "Yes, I do.", "aVi": "Có, tớ có."}, {"w": "goldfish", "e": "🐟", "vi": "con cá vàng", "a": "No, I don't.", "aVi": "Không, tớ không có."}], "extra": [["Yes, I do.", "Có."], ["No, I don't.", "Không."]], "rule": "Do you have a + N?", "note": "Trả lời: Yes, I do. / No, I don't.", "blocks": [["Do you have a", "Bạn có … không?"], ["❔", "con vật, đồ vật"]], "why": "Khi muốn hỏi bạn có thứ gì không,", "act": "Bé hỏi bố mẹ: Do you have a…? Bố mẹ trả lời Yes, I do hoặc No, I don't.", "tip": "Chơi hỏi đáp: bé hỏi Do you have a…?, bố mẹ trả lời Yes, I do / No, I don't, rồi đổi vai.", "sticker": "🦜"}, {"day": 34, "unit": "gift", "t": "At the shop", "vn": "Ở cửa hàng", "pic": "🛒", "frame": ["Can I have the", "{x}", "?"], "vi": "Cho tớ … được không?", "answer": ["Here you are.", "Của bạn đây."], "items": [{"w": "red cup", "e": "🥤", "vi": "cái cốc đỏ"}, {"w": "blue spoon", "e": "🥄", "vi": "cái thìa xanh"}, {"w": "big pear", "e": "🍐", "vi": "quả lê to"}, {"w": "toy train", "e": "🚂", "vi": "tàu hỏa đồ chơi"}, {"w": "star sticker", "e": "🌟", "vi": "nhãn dán ngôi sao"}], "extra": [["can I have…?", "cho tớ … được không?"], ["Here you are.", "Của bạn đây."]], "rule": "Can I have the + N? – Here you are.", "note": "Khi đưa đồ cho ai đó: Here you are.", "blocks": [["Can I have the", "Cho tớ … được không?"], ["❔", "thứ bé muốn"]], "why": "Khi xin hoặc mua một món đồ,", "act": "Chơi bán hàng: bé hỏi Can I have the…?, bố mẹ đưa và nói Here you are.", "tip": "Chơi bán hàng với đồ chơi thật. Bé là khách hỏi Can I have the…?, bố mẹ đưa đồ và nói Here you are.", "sticker": "🛒"}, {"day": 35, "unit": "gift", "t": "What colour is it?", "vn": "Màu gì?", "pic": "🎨", "frame": ["The", "{x}", "."], "vi": "…", "ask": ["What colour is it?", "Nó màu gì?"], "items": [{"w": "banana is yellow", "e": "🍌", "vi": "quả chuối", "q": "What colour is the banana?", "viFull": "Quả chuối màu vàng."}, {"w": "frog is green", "e": "🐸", "vi": "con ếch", "q": "What colour is the frog?", "viFull": "Con ếch màu xanh lá."}, {"w": "strawberry is red", "e": "🍓", "vi": "quả dâu", "q": "What colour is the strawberry?", "viFull": "Quả dâu màu đỏ."}, {"w": "carrot is orange", "e": "🥕", "vi": "củ cà rốt", "q": "What colour is the carrot?", "viFull": "Củ cà rốt màu cam."}, {"w": "whale is blue", "e": "🐳", "vi": "cá voi", "q": "What colour is the whale?", "viFull": "Cá voi màu xanh dương."}], "extra": [["colour", "màu sắc"], ["yellow", "vàng"], ["green", "xanh lá"], ["red", "đỏ"], ["orange", "cam"], ["blue", "xanh dương"]], "rule": "What colour is the + N? – The + N + is + màu.", "note": "Hỏi màu: What colour is the…? Trả lời: The … is + màu.", "blocks": [["The", "(cái/con)"], ["❔", "đồ vật"], ["is", "màu"], ["❔", "màu sắc"]], "why": "Khi muốn hỏi hay nói màu của một thứ,", "act": "Bé chỉ đồ vật trong nhà và hỏi bố mẹ: What colour is the…?", "tip": "Đi siêu thị, chỉ vào rau quả và hỏi What colour is the…? Bé trả lời cả câu The … is ….", "sticker": "🎨"}, {"day": 36, "unit": "where", "t": "I go by bus", "vn": "Đi bằng gì?", "pic": "🛵", "frame": ["I go to school by", "{x}", "."], "vi": "Tớ đến trường bằng …", "items": [{"w": "taxi", "e": "🚕", "vi": "taxi"}, {"w": "bus", "e": "🚌", "vi": "xe buýt"}, {"w": "car", "e": "🚗", "vi": "ô tô"}, {"w": "motorbike", "e": "🛵", "vi": "xe máy"}, {"w": "foot", "e": "🚶", "vi": "đi bộ", "full": "I go to school on foot.", "viFull": "Tớ đi bộ đến trường."}], "extra": [["by", "bằng (phương tiện)"], ["on foot", "đi bộ"]], "rule": "I go to + nơi + by + xe", "note": "by + phương tiện; đi bộ thì nói on foot.", "blocks": [["I go to school", "Tớ đến trường"], ["by", "bằng"], ["❔", "xe gì"]], "why": "Khi kể mình đi đâu đó bằng xe gì,", "act": "Trên đường đi học, bé nói: I go to school by motorbike!", "tip": "Mỗi lần ra đường, hỏi bé How do we go? và cùng nói: We go by motorbike / by car.", "sticker": "🛵"}, {"day": 37, "unit": "where", "t": "Where is Mochi?", "vn": "Mochi ở đâu?", "pic": "📦", "frame": ["Mochi is", "{x}", "."], "vi": "Mochi …", "ask": ["Where is Mochi?", "Mochi ở đâu?"], "items": [{"w": "in the cup", "e": "☕", "vi": "ở trong cái cốc"}, {"w": "on the bed", "e": "🛏️", "vi": "ở trên giường"}, {"w": "under the chair", "e": "🪑", "vi": "ở dưới ghế"}, {"w": "behind the plant", "e": "🪴", "vi": "ở sau chậu cây"}, {"w": "next to the lamp", "e": "💡", "vi": "ở cạnh cái đèn"}], "extra": [["in", "trong"], ["on", "trên"], ["under", "dưới"], ["behind", "phía sau"], ["next to", "bên cạnh"]], "rule": "S + is + in/on/under… + the + N", "note": "in: trong, on: trên, under: dưới, behind: sau, next to: cạnh.", "blocks": [["Mochi is", "Mochi ở"], ["❔", "in, on, under…"], ["the …", "đồ vật"]], "why": "Khi nói một thứ đang ở chỗ nào,", "act": "Chơi trốn tìm với thú bông: giấu đi rồi hỏi Where is…?", "tip": "Giấu một con thú bông trong phòng. Bé tìm thấy thì nói nó ở đâu: It's under the bed!", "sticker": "📦"}, {"day": 38, "unit": "where", "t": "How is the weather?", "vn": "Thời tiết", "pic": "🌦️", "frame": ["It's", "{x}", "today."], "vi": "Hôm nay trời …", "ask": ["How is the weather?", "Thời tiết thế nào?"], "items": [{"w": "sunny", "e": "☀️", "vi": "nắng"}, {"w": "rainy", "e": "🌧️", "vi": "mưa"}, {"w": "cloudy", "e": "☁️", "vi": "nhiều mây"}, {"w": "windy", "e": "💨", "vi": "có gió"}, {"w": "snowy", "e": "❄️", "vi": "có tuyết"}], "extra": [["weather", "thời tiết"], ["today", "hôm nay"]], "rule": "It's + thời tiết (+ in + nơi)", "note": "Thêm nơi chốn: It's rainy in Hanoi.", "blocks": [["It's", "Trời"], ["❔", "nắng, mưa…"], ["today", "hôm nay"]], "why": "Khi nói thời tiết hôm nay,", "act": "Mỗi sáng bé nhìn ra cửa sổ và nói: It's sunny today!", "tip": "Biến việc xem thời tiết buổi sáng thành thói quen: How is the weather? – It's cloudy today.", "sticker": "🌦️"}, {"day": 39, "unit": "where", "t": "It's time for…", "vn": "Đến giờ … rồi!", "pic": "⏰", "frame": ["It's time for", "{x}", "!"], "vi": "Đến giờ … rồi!", "items": [{"w": "a snack", "e": "🍪", "vi": "ăn nhẹ"}, {"w": "school", "e": "🏫", "vi": "đi học"}, {"w": "a bath", "e": "🛁", "vi": "đi tắm"}, {"w": "a story", "e": "📖", "vi": "nghe kể chuyện"}, {"w": "bed", "e": "🛏️", "vi": "đi ngủ"}], "extra": [["it's time for", "đến giờ … rồi"]], "rule": "It's time for + N", "note": "It's time for + bữa ăn/việc làm.", "blocks": [["It's time for", "Đến giờ … rồi"], ["❔", "bữa ăn, việc làm"]], "why": "Khi báo đã đến giờ làm việc gì,", "act": "Bố mẹ dùng câu này cả ngày: It's time for a bath!", "tip": "Đây là câu bố mẹ dùng được nhiều nhất: thay câu “Đến giờ … rồi” hằng ngày bằng tiếng Anh.", "sticker": "⏰"}, {"day": 40, "unit": "where", "t": "Tomorrow I will…", "vn": "Ngày mai tớ sẽ…", "pic": "🏖️", "frame": ["Tomorrow, I will", "{x}", "."], "vi": "Ngày mai tớ sẽ …", "items": [{"w": "visit Grandma", "e": "👵", "vi": "thăm bà"}, {"w": "go to the beach", "e": "🏖️", "vi": "đi biển"}, {"w": "bake a cake", "e": "🎂", "vi": "làm bánh"}, {"w": "fly a kite", "e": "🪁", "vi": "thả diều"}, {"w": "plant a flower", "e": "🌱", "vi": "trồng hoa"}], "extra": [["tomorrow", "ngày mai"], ["will", "sẽ"]], "rule": "S + will + V", "note": "will + động từ nguyên thể = sẽ làm (chuyện ngày mai, sau này).", "blocks": [["Tomorrow, I will", "Ngày mai tớ sẽ"], ["❔", "việc sẽ làm"]], "why": "Khi kể việc mình sẽ làm sau này,", "act": "Tối trước khi ngủ, bé kể kế hoạch: Tomorrow, I will…", "tip": "Trước giờ ngủ, hỏi bé What will you do tomorrow? và cùng lên kế hoạch cho ngày mai.", "sticker": "🏖️"}, {"day": 41, "unit": "friend", "t": "What's this?", "vn": "Đây là cái gì?", "pic": "📏", "frame": ["It's a", "{x}", "."], "vi": "Đó là một …", "ask": ["What's this?", "Đây là cái gì?"], "items": [{"w": "ruler", "e": "📏", "vi": "cái thước kẻ", "q": "What's this?"}, {"w": "paintbrush", "e": "🖌️", "vi": "cây cọ vẽ", "q": "What's this?"}, {"w": "globe", "e": "🌍", "vi": "quả địa cầu", "q": "What's that?"}, {"w": "clock", "e": "🕐", "vi": "cái đồng hồ", "q": "What's that?"}, {"w": "apple", "e": "🍎", "vi": "quả táo", "q": "What's this?", "full": "It's an apple.", "viFull": "Đó là một quả táo."}], "extra": [["this", "cái này (gần)"], ["that", "cái kia (xa)"]], "rule": "What's this/that? – It's a/an + N", "note": "this: cái ở gần; that: cái ở xa. Trước a, e, i, o, u dùng an.", "blocks": [["What's this?", "Đây là gì?"], ["It's a/an", "Đó là một"], ["❔", "đồ vật"]], "why": "Khi muốn hỏi một thứ là cái gì,", "act": "Bé cầm đồ vật lên hỏi bố mẹ What's this?, rồi đổi vai.", "tip": "Bố mẹ giả vờ không biết, cầm đồ lên hỏi What's this? để bé làm người trả lời.", "sticker": "📏"}, {"day": 42, "unit": "friend", "t": "Can I use it?", "vn": "Cho tớ dùng nhé?", "pic": "🖍️", "frame": ["Can I use your", "{x}", ", please?"], "vi": "Cho tớ dùng … của bạn được không?", "answer": ["Sure. Here you are.", "Được chứ. Của bạn đây."], "items": [{"w": "crayons", "e": "🖍️", "vi": "bút sáp màu"}, {"w": "scissors", "e": "✂️", "vi": "cái kéo"}, {"w": "phone", "e": "📱", "vi": "điện thoại"}, {"w": "paints", "e": "🎨", "vi": "màu vẽ"}, {"w": "ball", "e": "⚽", "vi": "quả bóng"}], "extra": [["use", "dùng"], ["Sure.", "Được chứ."]], "rule": "Can I use your + N, please?", "note": "Trả lời: Sure. Here you are. hoặc Sorry, I'm using it.", "blocks": [["Can I use your", "Cho tớ dùng … của bạn"], ["❔", "đồ vật"], ["please?", "được không?"]], "why": "Khi muốn mượn đồ của bạn,", "act": "Trước khi lấy đồ của anh chị em, bé hỏi bằng câu này.", "tip": "Dạy bé hỏi mượn trước khi lấy đồ. Đây là cả tiếng Anh lẫn phép lịch sự.", "sticker": "🖍️"}, {"day": 43, "unit": "friend", "t": "What grade are you in?", "vn": "Bạn học lớp mấy?", "pic": "🏅", "frame": ["I'm in", "{x}", "."], "vi": "Tớ học …", "ask": ["What grade are you in?", "Bạn học lớp mấy?"], "items": [{"w": "kindergarten", "e": "🧸", "vi": "mẫu giáo"}, {"w": "grade 1", "e": "1️⃣", "vi": "lớp 1"}, {"w": "grade 2", "e": "2️⃣", "vi": "lớp 2"}, {"w": "grade 3", "e": "3️⃣", "vi": "lớp 3"}, {"w": "grade 4", "e": "4️⃣", "vi": "lớp 4"}], "extra": [["grade", "lớp (khối lớp)"]], "rule": "What grade are you in? – I'm in grade + số", "note": "Hỏi về bạn khác: What grade is he in? – He's in grade 2.", "blocks": [["I'm in", "Tớ học"], ["❔", "grade 1, grade 2…"]], "why": "Khi hỏi hoặc kể mình học lớp mấy,", "act": "Bé hỏi anh chị họ: What grade are you in?", "tip": "Năm sau bé vào lớp 1: tập nói I'm in kindergarten bây giờ và I'm in grade 1 khi vào lớp.", "sticker": "🏅"}, {"day": 44, "unit": "friend", "t": "Hello! I'm…", "vn": "Làm quen bạn mới", "pic": "👋", "frame": ["Hello! I'm", "{x}", "."], "vi": "Xin chào! Tớ là …", "answer": ["Nice to meet you!", "Rất vui được gặp bạn!"], "items": [{"w": "Mochi", "e": "🐹", "vi": "Mochi"}, {"w": "Lan", "e": "👧", "vi": "Lan"}, {"w": "Nam", "e": "👦", "vi": "Nam"}, {"w": "Ben", "e": "🧒", "vi": "Ben"}, {"w": "Teddy", "e": "🐻", "vi": "Teddy"}], "extra": [["Nice to meet you!", "Rất vui được gặp bạn!"], ["Can we be friends?", "Mình làm bạn nhé?"]], "rule": "Hello! I'm + tên.", "note": "Hỏi: Are you Nam? – Yes, I am. / No, I'm not. Rủ làm bạn: Can we be friends?", "blocks": [["Hello! I'm", "Xin chào! Tớ là"], ["❔", "tên"]], "why": "Khi làm quen với một bạn mới,", "act": "Bé tự giới thiệu: Hello! I'm + tên của bé.", "tip": "Đóng vai gặp bạn mới với thú bông: Hello! I'm…, Nice to meet you!, Can we be friends?", "sticker": "👋"}, {"day": 45, "unit": "friend", "t": "Put it away!", "vn": "Cất đi nào!", "pic": "🧺", "frame": ["Put your", "{x}", "away."], "vi": "Cất … của con đi.", "items": [{"w": "toys", "e": "🧸", "vi": "đồ chơi"}, {"w": "books", "e": "📚", "vi": "sách"}, {"w": "blocks", "e": "🧱", "vi": "đồ xếp hình"}, {"w": "shoes", "e": "👞", "vi": "giày"}, {"w": "puzzle", "e": "🧩", "vi": "tranh ghép"}], "extra": [["put … away", "cất đi"]], "rule": "Put + your + N + away.", "note": "Put + đồ vật + away = cất đi. All clean! = Gọn gàng rồi!", "blocks": [["Put your", "Cất … của con"], ["❔", "đồ vật"], ["away", "đi"]], "why": "Khi nhắc ai cất đồ đi,", "act": "Cuối ngày, bé vừa cất đồ vừa nói: Put my toys away!", "tip": "Dùng câu này mỗi lần dọn đồ chơi; xong thì cùng reo All clean!", "sticker": "🧺"}, {"day": 46, "unit": "time", "t": "Numbers 1 – 5", "vn": "Số từ 1 đến 5", "pic": "🔢", "frame": ["I see number", "{x}", "."], "vi": "Tớ thấy số …", "ask": ["What number do you see?", "Bạn thấy số mấy?"], "items": [{"w": "one", "e": "1️⃣", "vi": "một"}, {"w": "two", "e": "2️⃣", "vi": "hai"}, {"w": "three", "e": "3️⃣", "vi": "ba"}, {"w": "four", "e": "4️⃣", "vi": "bốn"}, {"w": "five", "e": "5️⃣", "vi": "năm"}], "extra": [["number", "số"]], "rule": "What number do you see? – I see number + số", "note": "one, two, three, four, five.", "blocks": [["I see number", "Tớ thấy số"], ["❔", "one, two, three…"]], "why": "Khi nói mình nhìn thấy số mấy,", "act": "Bé tìm số trên đồng hồ, lịch, biển số nhà.", "tip": "Ra đường tìm số trên biển số nhà, xe buýt. Bố mẹ hỏi What number do you see?", "sticker": "🔢"}, {"day": 47, "unit": "time", "t": "Numbers 6 – 10", "vn": "Số từ 6 đến 10", "pic": "🔟", "frame": ["I see", "{x}", "."], "vi": "Tớ thấy …", "ask": ["How many?", "Bao nhiêu?"], "items": [{"w": "six fish", "e": "6️⃣🐟", "vi": "sáu con cá"}, {"w": "seven ducks", "e": "7️⃣🦆", "vi": "bảy con vịt"}, {"w": "eight cars", "e": "8️⃣🚗", "vi": "tám chiếc ô tô"}, {"w": "nine eggs", "e": "9️⃣🥚", "vi": "chín quả trứng"}, {"w": "ten stars", "e": "🔟⭐", "vi": "mười ngôi sao"}], "extra": [["six", "sáu"], ["seven", "bảy"], ["eight", "tám"], ["nine", "chín"], ["ten", "mười"]], "rule": "I see + số + Ns", "note": "Từ 2 trở lên thêm s: one duck → seven ducks (fish giữ nguyên).", "blocks": [["I see", "Tớ thấy"], ["❔", "số + đồ vật"]], "why": "Khi đếm và nói mình thấy bao nhiêu thứ,", "act": "Bé đếm bậc cầu thang hoặc ngón tay từ 1 đến 10.", "tip": "Đếm to bằng tiếng Anh khi leo cầu thang, xếp đồ chơi, chia kẹo.", "sticker": "🔟"}, {"day": 48, "unit": "time", "t": "What time is it?", "vn": "Mấy giờ rồi?", "pic": "🕖", "frame": ["It's", "{x}", "o'clock."], "vi": "Bây giờ là … giờ.", "ask": ["What time is it?", "Mấy giờ rồi?"], "items": [{"w": "seven", "e": "🕖", "vi": "bảy"}, {"w": "nine", "e": "🕘", "vi": "chín"}, {"w": "twelve", "e": "🕛", "vi": "mười hai"}, {"w": "three", "e": "🕒", "vi": "ba"}, {"w": "eight", "e": "🕗", "vi": "tám"}], "extra": [["o'clock", "giờ (đúng)"], ["in the morning", "buổi sáng"], ["in the evening", "buổi tối"]], "rule": "What time is it? – It's + số + o'clock.", "note": "Thêm in the morning (sáng), in the evening (tối), at night (đêm).", "blocks": [["It's", "Bây giờ là"], ["❔", "số"], ["o'clock", "giờ"]], "why": "Khi hỏi hoặc nói bây giờ là mấy giờ,", "act": "Mỗi lần nhìn đồng hồ, bé hỏi What time is it?", "tip": "Dùng đồng hồ kim thật. Mỗi giờ đúng, hỏi bé What time is it? và cùng đọc.", "sticker": "🕖"}, {"day": 49, "unit": "time", "t": "My week", "vn": "Tuần của tớ", "pic": "📅", "frame": ["I have", "{x}", "."], "vi": "Tớ học …", "items": [{"w": "PE on Monday", "e": "🤸", "vi": "thể dục vào thứ Hai"}, {"w": "English on Tuesday", "e": "🔤", "vi": "tiếng Anh vào thứ Ba"}, {"w": "swimming on Wednesday", "e": "🏊", "vi": "bơi vào thứ Tư"}, {"w": "art on Thursday", "e": "🎨", "vi": "vẽ vào thứ Năm"}, {"w": "music on Friday", "e": "🎵", "vi": "âm nhạc vào thứ Sáu"}], "extra": [["Monday", "thứ Hai"], ["Tuesday", "thứ Ba"], ["Wednesday", "thứ Tư"], ["Thursday", "thứ Năm"], ["Friday", "thứ Sáu"]], "rule": "I have + môn học + on + thứ", "note": "Thứ trong tuần luôn viết hoa: Monday … Sunday.", "blocks": [["I have", "Tớ học"], ["❔", "môn học"], ["on", "vào"], ["❔", "thứ"]], "why": "Khi kể mình học gì vào thứ mấy,", "act": "Bé đọc các ngày trong tuần, mỗi ngày một ngón tay.", "tip": "Treo lịch tuần ở nhà. Mỗi sáng hỏi What day is it today? – It's Monday!", "sticker": "📅"}, {"day": 50, "unit": "me", "t": "Mochi is wearing…", "vn": "Mochi đang mặc…", "pic": "🧣", "frame": ["Mochi is wearing", "{x}", "."], "vi": "Mochi đang mặc …", "items": [{"w": "a scarf", "e": "🧣", "vi": "khăn", "viFull": "Mochi đang quàng khăn."}, {"w": "boots", "e": "🥾", "vi": "ủng", "viFull": "Mochi đang đi ủng."}, {"w": "a jacket", "e": "🧥", "vi": "áo khoác", "viFull": "Mochi đang mặc áo khoác."}, {"w": "gloves", "e": "🧤", "vi": "găng tay", "viFull": "Mochi đang đeo găng tay."}, {"w": "sunglasses", "e": "🕶️", "vi": "kính râm", "viFull": "Mochi đang đeo kính râm."}], "extra": [["wearing", "đang mặc/đeo"]], "rule": "S + is wearing + N", "note": "be + wearing = đang mặc (việc đang diễn ra). I am wearing / He is wearing.", "blocks": [["Mochi is wearing", "Mochi đang mặc/đeo"], ["❔", "quần áo, phụ kiện"]], "why": "Khi tả ai đó đang mặc gì,", "act": "Bé tả quần áo của bố mẹ: Daddy is wearing…", "tip": "Trước khi ra ngoài, cùng bé tả quần áo của từng người: Mommy is wearing a hat.", "sticker": "🧣"}, {"day": 51, "unit": "me", "t": "Where are you from?", "vn": "Bạn đến từ đâu?", "pic": "🌏", "frame": ["I'm from", "{x}", "."], "vi": "Tớ đến từ …", "ask": ["Where are you from?", "Bạn đến từ đâu?"], "items": [{"w": "Vietnam", "e": "🇻🇳", "vi": "Việt Nam"}, {"w": "Japan", "e": "🇯🇵", "vi": "Nhật Bản"}, {"w": "Korea", "e": "🇰🇷", "vi": "Hàn Quốc"}, {"w": "Australia", "e": "🇦🇺", "vi": "Úc"}, {"w": "France", "e": "🇫🇷", "vi": "Pháp"}], "extra": [["from", "từ"]], "rule": "Where are you from? – I'm from + nước", "note": "Hỏi về bạn khác: Where is she from? – She's from Japan.", "blocks": [["I'm from", "Tớ đến từ"], ["❔", "đất nước"]], "why": "Khi hỏi hoặc kể mình đến từ đâu,", "act": "Xem bản đồ và chỉ các nước: I'm from Vietnam!", "tip": "Xem quả địa cầu hoặc bản đồ với bé, chỉ Việt Nam trước rồi đến các nước khác.", "sticker": "🌏"}, {"day": 52, "unit": "me", "t": "She's singing", "vn": "Cô ấy đang…", "pic": "🎤", "frame": ["She's", "{x}", "."], "vi": "Cô ấy đang …", "items": [{"w": "painting", "e": "🎨", "vi": "vẽ tranh"}, {"w": "swimming", "e": "🏊‍♀️", "vi": "bơi"}, {"w": "singing", "e": "🎤", "vi": "hát"}, {"w": "jumping rope", "e": "🪢", "vi": "nhảy dây"}, {"w": "eating noodles", "e": "🍜", "vi": "ăn mì"}], "extra": [["-ing", "đang (làm)"]], "rule": "S + is + V-ing", "note": "be + V-ing = đang làm. She's = She is.", "blocks": [["She's", "Cô ấy đang"], ["❔", "động từ + ing"]], "why": "Khi kể ai đó đang làm gì,", "act": "Bé nhìn người trong nhà và kể: Mommy is cooking.", "tip": "Chơi trò đoán: bố mẹ làm động tác, bé đoán You're swimming! / Daddy is singing!", "sticker": "🎤"}, {"day": 53, "unit": "me", "t": "How old are you?", "vn": "Bạn mấy tuổi?", "pic": "🎂", "frame": ["I'm", "{x}", "years old."], "vi": "Tớ … tuổi.", "ask": ["How old are you?", "Bạn bao nhiêu tuổi?"], "items": [{"w": "three", "e": "3️⃣", "vi": "ba"}, {"w": "four", "e": "4️⃣", "vi": "bốn"}, {"w": "five", "e": "5️⃣", "vi": "năm"}, {"w": "six", "e": "6️⃣", "vi": "sáu"}, {"w": "seven", "e": "7️⃣", "vi": "bảy"}], "extra": [["how old", "bao nhiêu tuổi"], ["years old", "tuổi"]], "rule": "How old are you? – I'm + số + years old.", "note": "Hỏi về người khác: How old is your cat? – It's two years old.", "blocks": [["I'm", "Tớ"], ["❔", "số"], ["years old", "tuổi"]], "why": "Khi hỏi hoặc nói tuổi,", "act": "Bé nói tuổi của mình và hỏi tuổi bố mẹ.", "tip": "Mỗi khi gặp bạn mới, khuyến khích bé hỏi How old are you? sau khi chào.", "sticker": "🎂"}, {"day": 54, "unit": "family", "t": "Who is she?", "vn": "Cô ấy là ai?", "pic": "👵", "frame": ["She is my", "{x}", "."], "vi": "Đó là … của tớ.", "items": [{"w": "grandma", "e": "👵", "vi": "bà", "q": "Who is she?", "viFull": "Bà ấy là bà của tớ."}, {"w": "grandpa", "e": "👴", "vi": "ông", "q": "Who is he?", "full": "He is my grandpa.", "viFull": "Ông ấy là ông của tớ."}, {"w": "sister", "e": "👧", "vi": "chị/em gái", "q": "Who is she?", "viFull": "Bạn ấy là chị/em gái của tớ."}, {"w": "brother", "e": "👦", "vi": "anh/em trai", "q": "Who is he?", "full": "He is my brother.", "viFull": "Bạn ấy là anh/em trai của tớ."}, {"w": "aunt", "e": "👩", "vi": "cô/dì", "q": "Who is she?", "viFull": "Cô ấy là cô/dì của tớ."}], "extra": [["who", "ai"]], "rule": "Who is she/he? – She/He is my + người thân", "note": "she: nữ, he: nam.", "blocks": [["She is my", "Cô ấy là … của tớ"], ["❔", "người thân"]], "why": "Khi giới thiệu một người thân,", "act": "Xem ảnh gia đình, bố mẹ hỏi Who is she?, bé trả lời.", "tip": "Mở album ảnh gia đình, chỉ từng người và hỏi Who is she? / Who is he?", "sticker": "👵"}, {"day": 55, "unit": "family", "t": "What's your job?", "vn": "Bạn làm nghề gì?", "pic": "🧑‍🚒", "frame": ["I'm a", "{x}", "."], "vi": "Tớ là …", "ask": ["What's your job?", "Bạn làm nghề gì?"], "items": [{"w": "doctor", "e": "🧑‍⚕️", "vi": "bác sĩ"}, {"w": "farmer", "e": "🧑‍🌾", "vi": "nông dân"}, {"w": "chef", "e": "🧑‍🍳", "vi": "đầu bếp"}, {"w": "pilot", "e": "🧑‍✈️", "vi": "phi công"}, {"w": "firefighter", "e": "🧑‍🚒", "vi": "lính cứu hỏa"}], "extra": [["job", "nghề nghiệp"]], "rule": "What's your job? – I'm a + nghề", "note": "Hỏi người khác: What's his job? – He's a teacher.", "blocks": [["I'm a", "Tớ là"], ["❔", "nghề nghiệp"]], "why": "Khi hỏi hoặc nói về nghề nghiệp,", "act": "Chơi đóng vai: bé chọn một nghề và nói I'm a…", "tip": "Chơi đóng vai nghề nghiệp với mũ, áo, đồ chơi; hỏi bé What's your job?", "sticker": "🧑‍🚒"}, {"day": 56, "unit": "family", "t": "My mom is a nurse", "vn": "Nghề của người thân", "pic": "👩‍⚕️", "frame": ["My", "{x}", "."], "vi": "…", "items": [{"w": "mom is a nurse", "e": "👩‍⚕️", "vi": "mẹ", "viFull": "Mẹ tớ là y tá."}, {"w": "dad is a driver", "e": "🚕", "vi": "bố", "viFull": "Bố tớ là tài xế."}, {"w": "aunt is a singer", "e": "👩‍🎤", "vi": "dì", "viFull": "Dì tớ là ca sĩ."}, {"w": "uncle is a cook", "e": "👨‍🍳", "vi": "chú", "viFull": "Chú tớ là đầu bếp."}, {"w": "grandpa is a farmer", "e": "👨‍🌾", "vi": "ông", "viFull": "Ông tớ là nông dân."}], "extra": [["nurse", "y tá"], ["driver", "tài xế"], ["singer", "ca sĩ"], ["cook", "đầu bếp"]], "rule": "My + người thân + is a + nghề", "note": "Kể nghề của người thân: My mom is a….", "blocks": [["My", "… của tớ"], ["❔", "người thân"], ["is a", "là"], ["❔", "nghề"]], "why": "Khi kể người thân làm nghề gì,", "act": "Bé kể nghề của bố mẹ: My mom is a…", "tip": "Dạy bé nói đúng nghề thật của bố mẹ, ông bà trong nhà (bố mẹ tra thêm từ nếu cần).", "sticker": "👩‍⚕️"}, {"day": 57, "unit": "family", "t": "My dad is strong", "vn": "Người thân thế nào?", "pic": "💪", "frame": ["My", "{x}", "."], "vi": "…", "items": [{"w": "dad is strong", "e": "💪", "vi": "bố", "viFull": "Bố tớ thật khỏe."}, {"w": "mom is funny", "e": "🤣", "vi": "mẹ", "viFull": "Mẹ tớ thật vui tính."}, {"w": "sister is smart", "e": "🧠", "vi": "chị", "viFull": "Chị tớ thật thông minh."}, {"w": "grandma is gentle", "e": "👵", "vi": "bà", "viFull": "Bà tớ thật hiền."}, {"w": "baby is tiny", "e": "👶", "vi": "em bé", "viFull": "Em bé nhà tớ bé xíu."}], "extra": [["strong", "khỏe"], ["funny", "vui tính"], ["smart", "thông minh"], ["gentle", "hiền"]], "rule": "My + người thân + is + adj", "note": "Khen người thân: My mom is funny.", "blocks": [["My", "… của tớ"], ["❔", "người thân"], ["is", "thì"], ["❔", "tính từ"]], "why": "Khi khen người thân của mình,", "act": "Bé khen từng người trong nhà bằng tiếng Anh.", "tip": "Mỗi tối, bé chọn một người để khen: My dad is strong! Ai được khen thì ôm bé một cái.", "sticker": "💖"}, {"day": 58, "unit": "family", "t": "Who is this?", "vn": "Đây là ai?", "pic": "📸", "frame": ["This is my", "{x}", "."], "vi": "Đây là … của tớ.", "items": [{"w": "best friend", "e": "👫", "vi": "bạn thân", "q": "Who is this?"}, {"w": "neighbour", "e": "🏡", "vi": "hàng xóm", "q": "Who is this?"}, {"w": "baby brother", "e": "👶", "vi": "em trai nhỏ", "q": "Who is this?"}, {"w": "dog", "e": "🐕", "vi": "con chó", "q": "Who is this?"}, {"w": "teacher", "e": "🧑‍🏫", "vi": "cô giáo", "q": "Who is that?", "full": "That is my teacher.", "viFull": "Kia là cô giáo của tớ."}], "extra": [["this", "người/vật ở gần"], ["that", "người/vật ở xa"]], "rule": "Who is this/that? – This is my + N", "note": "this: ở gần; that: ở xa.", "blocks": [["This is my", "Đây là … của tớ"], ["❔", "người thân"]], "why": "Khi giới thiệu ai đó với bạn,", "act": "Xem album ảnh và giới thiệu từng người: This is my…", "tip": "Khi có khách đến nhà, khuyến khích bé giới thiệu người thân: This is my mom.", "sticker": "📸"}, {"day": 59, "unit": "family", "t": "Is this your…?", "vn": "Đây có phải … của bạn?", "pic": "🔍", "frame": ["Is this your", "{x}", "?"], "vi": "Đây có phải … của bạn không?", "items": [{"w": "mom", "e": "👩", "vi": "mẹ", "a": "Yes, it is.", "aVi": "Đúng rồi."}, {"w": "bike", "e": "🚲", "vi": "xe đạp", "a": "Yes, it is.", "aVi": "Đúng rồi."}, {"w": "cat", "e": "🐈", "vi": "con mèo", "a": "No, it's my friend's cat.", "aVi": "Không, đó là mèo của bạn tớ."}, {"w": "hat", "e": "🎩", "vi": "cái mũ", "a": "No, it's my dad's hat.", "aVi": "Không, đó là mũ của bố tớ."}, {"w": "book", "e": "📕", "vi": "quyển sách", "a": "Yes, it is!", "aVi": "Đúng rồi!"}], "extra": [["Yes, it is.", "Đúng rồi."], ["No, it isn't.", "Không phải."]], "rule": "Is this your + N? – Yes, it is. / No, it isn't.", "note": "Trả lời ngắn: Yes, it is. / No, it isn't.", "blocks": [["Is this your", "Đây có phải … của bạn không?"], ["❔", "người, đồ vật"]], "why": "Khi muốn hỏi có phải của bạn không,", "act": "Bố mẹ chỉ đồ vật hỏi Is this your…?, bé trả lời Yes, it is / No, it isn't.", "tip": "Nhặt đồ trong nhà hỏi bé Is this your…? Cố tình hỏi sai để bé được trả lời No, it isn't!", "sticker": "🔍"}, {"day": 60, "unit": "family", "t": "I love my family!", "vn": "Tớ yêu gia đình", "pic": "❤️", "frame": ["I", "{x}", "."], "vi": "Tớ …", "items": [{"w": "build blocks with my brother", "e": "🧱", "vi": "xếp hình với anh/em trai"}, {"w": "cook with my mom", "e": "🍳", "vi": "nấu ăn với mẹ"}, {"w": "plant flowers with my dad", "e": "🌻", "vi": "trồng hoa với bố"}, {"w": "walk with my grandpa", "e": "🚶", "vi": "đi dạo với ông"}, {"w": "love my family", "e": "❤️", "vi": "yêu gia đình", "full": "I love my family!", "viFull": "Tớ yêu gia đình mình!"}], "extra": [["with", "với, cùng"]], "rule": "S + V + with + my + người thân", "note": "with my … = cùng với … của tớ.", "blocks": [["I", "Tớ"], ["❔", "làm gì"], ["with my", "với … của tớ"], ["❔", "người thân"]], "why": "Khi kể mình làm gì cùng người thân,", "act": "Mỗi tối bé kể một việc đã làm cùng gia đình.", "tip": "Trước giờ ngủ, mỗi người kể một việc đã làm cùng nhau trong ngày: I cooked with my mom.", "sticker": "❤️"}];
+const ABC = [["A", "ay", "apple", "🍎", "quả táo"], ["B", "bee", "ball", "⚽", "quả bóng"], ["C", "see", "cat", "🐱", "con mèo"], ["D", "dee", "dog", "🐶", "con chó"], ["E", "ee", "egg", "🥚", "quả trứng"], ["F", "ef", "fish", "🐟", "con cá"], ["G", "gee", "grapes", "🍇", "chùm nho"], ["H", "aitch", "hat", "👒", "cái mũ"], ["I", "eye", "ice cream", "🍦", "kem"], ["J", "jay", "juice", "🧃", "nước ép"], ["K", "kay", "kite", "🪁", "con diều"], ["L", "el", "lion", "🦁", "sư tử"], ["M", "em", "moon", "🌙", "mặt trăng"], ["N", "en", "nest", "🪺", "tổ chim"], ["O", "oh", "orange", "🍊", "quả cam"], ["P", "pee", "pig", "🐷", "con lợn"], ["Q", "cue", "queen", "👸", "nữ hoàng"], ["R", "are", "rainbow", "🌈", "cầu vồng"], ["S", "ess", "sun", "☀️", "mặt trời"], ["T", "tee", "tiger", "🐯", "con hổ"], ["U", "you", "umbrella", "☂️", "cái ô"], ["V", "vee", "van", "🚐", "xe tải nhỏ"], ["W", "double you", "watch", "⌚", "đồng hồ đeo tay"], ["X", "ex", "fox", "🦊", "con cáo"], ["Y", "why", "yo-yo", "🪀", "con yo-yo"], ["Z", "zee", "zebra", "🦓", "ngựa vằn"]];
+
+const WARM_TITLES = ["It is a…","I like…","I have a…","I can…","It is…","I want…, please.","Let's…!"];
+const WARM = WARM_RAW.map((d,i)=>({...d, id:"w"+d.n, unit:"start", label:"Bài "+d.n, title:WARM_TITLES[i], vn:d.vi, pic:d.items[0].e, explain:WARM_EXPLAIN[d.n]}));
+const BOOKL = BOOK.map(d=>({...d, id:"d"+d.day, label:"Day "+d.day, title:d.t}));
+const LESSONS = [...WARM, ...BOOKL];
+const byId = id => LESSONS.find(l=>l.id===id);
+
+function sentenceOf(l,it){
+  if(it.full) return it.full;
+  return l.frame.map(p=>p==="{x}"?it.w:p).filter(Boolean).join(" ").replace(/ ([.!?,])/g,"$1").trim();
+}
+function viOf(l,it){
+  const v = it.viFull || l.vi.replace("…", it.vi);
+  return v.charAt(0).toUpperCase() + v.slice(1);
+}
+const qOf = (l,it)=> it.q || (l.ask ? l.ask[0] : "");
+const aOf = (l,it)=> it.a || (l.answer ? l.answer[0] : "");
+const aViOf = (l,it)=> it.aVi || (l.answer ? l.answer[1] : "");
+
+/* ================= Mochi (nhân vật gốc, vẽ bằng SVG) ================= */
+function mochiSVG(mood){
+  const mouth = mood==="wow" ? '<ellipse cx="60" cy="80" rx="6" ry="7" fill="#7a3b3b"/>'
+              : '<path d="M52 78 Q60 86 68 78" stroke="#7a3b3b" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <ellipse cx="60" cy="112" rx="36" ry="5" fill="#000" opacity=".08"/>
+    <circle cx="30" cy="34" r="13" fill="#efc48e"/><circle cx="30" cy="34" r="7" fill="#f7a8a8"/>
+    <circle cx="90" cy="34" r="13" fill="#efc48e"/><circle cx="90" cy="34" r="7" fill="#f7a8a8"/>
+    <ellipse cx="60" cy="68" rx="46" ry="42" fill="#f6d39f"/>
+    <ellipse cx="60" cy="82" rx="27" ry="23" fill="#fff4e2"/>
+    <circle cx="44" cy="60" r="6" fill="#2b2b2b"/><circle cx="46" cy="58" r="2" fill="#fff"/>
+    <circle cx="76" cy="60" r="6" fill="#2b2b2b"/><circle cx="78" cy="58" r="2" fill="#fff"/>
+    <ellipse cx="33" cy="74" rx="8" ry="5" fill="#ff9e9e" opacity=".7"/>
+    <ellipse cx="87" cy="74" rx="8" ry="5" fill="#ff9e9e" opacity=".7"/>
+    <ellipse cx="60" cy="70" rx="4" ry="3" fill="#e07070"/>
+    ${mouth}
+    <ellipse cx="40" cy="104" rx="10" ry="6" fill="#efc48e"/><ellipse cx="80" cy="104" rx="10" ry="6" fill="#efc48e"/>
+  </svg>`;
+}
+document.getElementById("miniMochi").innerHTML = mochiSVG();
+
+/* ================= Lưu trữ an toàn ================= */
+const store = {
+  get(k,d=null){ try{ const v = localStorage.getItem("mochi:"+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("mochi:"+k, JSON.stringify(v)); }catch(e){} }
+};
+const settings = Object.assign({rate:0.72, voice:null, mic:false, vi:false}, store.get("settings",{}));
+const saveSettings = ()=> store.set("settings", settings);
+const stickers = store.get("stickers", {});
+const seen = store.get("seen", {});
+// chuyển dữ liệu bản cũ (ngày 1–7) sang mã mới (w1–w7)
+for(let n=1;n<=7;n++){ if(stickers[n]){ stickers["w"+n]=true; delete stickers[n]; } if(seen[n]){ seen["w"+n]=seen[n]; delete seen[n]; } }
+store.set("stickers",stickers); store.set("seen",seen);
+
+/* ================= Giọng đọc ================= */
+const synth = window.speechSynthesis;
+const IS_APPLE_MOBILE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+let enVoices = [], enVoice = null, viVoice = null, token = 0;
+const PREFERRED = ["Google US English","Microsoft Ava Online","Microsoft Jenny Online","Microsoft Aria Online","Samantha","Ava","Allison","Google UK English Female","Karen","Moira","Daniel"];
+function rank(v){
+  const i = PREFERRED.findIndex(p=>v.name.includes(p));
+  let r = i<0 ? 100 : i;
+  if(/en-US/i.test(v.lang)) r -= .5;
+  if(/Natural|Neural|Premium|Enhanced/i.test(v.name)) r -= 20;
+  return r;
+}
+function loadVoices(){
+  if(!synth) return;
+  const all = synth.getVoices();
+  enVoices = all.filter(v=>/^en([-_]|$)/i.test(v.lang)).sort((a,b)=>rank(a)-rank(b));
+  if(settings.voice && settings.voice!=="sys") enVoice = enVoices.find(v=>v.name===settings.voice) || null;
+  else if(!settings.voice && !IS_APPLE_MOBILE) enVoice = enVoices[0] || null;
+  else enVoice = null;
+  const vis = all.filter(v=>/^vi/i.test(v.lang));
+  viVoice = vis.find(v=>/Enhanced|Premium|Natural|Neural/i.test(v.name)) || vis[0] || null;
+  if(location.hash==="#parent") renderVoiceSelect();
+}
+if(synth){ loadVoices(); synth.onvoiceschanged = loadVoices; setTimeout(loadVoices,700); }
+
+/* Tiếng Việt có thanh điệu: giữ cao độ/tốc độ mặc định để không méo nguyên âm ("bé" nghe thành "bớ"). */
+function viText(t){ t = String(t).normalize("NFC").trim(); return /[.!?…]$/.test(t) ? t : t + "."; }
+const speakable = t => /^\s*I\s*[.!?]?\s*$/.test(t) ? "eye" : t;
+
+function speakSeq(items, onDone){
+  if(!synth){ onDone && onDone(); return; }
+  synth.cancel();
+  const my = ++token; let i = 0;
+  const next = ()=>{
+    if(my!==token) return;
+    if(i>=items.length){ onDone && onDone(); return; }
+    const it = items[i++];
+    const isVi = it.lang==="vi";
+    const u = new SpeechSynthesisUtterance(isVi ? viText(it.text) : speakable(it.text));
+    if(isVi){ if(viVoice) u.voice = viVoice; u.lang = viVoice ? viVoice.lang : "vi-VN"; u.rate = 1; u.pitch = 1; }
+    else { if(enVoice){ u.voice = enVoice; u.lang = enVoice.lang; } else u.lang = "en-US"; u.rate = it.rate || settings.rate; u.pitch = it.pitch || 1.08; }
+    if(it.onstart) u.onstart = ()=> my===token && it.onstart();
+    if(it.onboundary) u.onboundary = it.onboundary;
+    u.onend = ()=>{ it.onend && it.onend(); setTimeout(next, it.gap ?? 300); };
+    u.onerror = ()=> setTimeout(next, 100);
+    synth.speak(u);
+  };
+  setTimeout(next, 60);
+}
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const say = (items)=> new Promise(res=> speakSeq(items, res));
+const sayMax = (items, ms)=> Promise.race([say(items), sleep(ms)]);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* tách câu lẫn Việt – Anh thành từng đoạn để đọc đúng giọng */
+const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const VI_ASCII = new Set(["anh", "khi", "xem", "ai", "album", "bao", "cho", "con", "em", "gia", "hai", "hay", "khen", "khoe", "mai", "mua", "nay", "quanh", "quen", "ra", "sau", "tay", "thang", "thay", "theo", "trong", "vai", "vui", "xe", "xin", "so"]);
+function segments(text){
+  const toks = String(text).split(/\s+/).filter(Boolean), out = [];
+  toks.forEach(t=>{
+    const core = t.replace(/[“”"(),.:;!?…]/g,"");
+    const isEn = core && !VI_CHARS.test(t) && /^[A-Za-z'’\-]+$/.test(core) && !VI_ASCII.has(core.toLowerCase());
+    const lang = isEn ? "en" : "vi";
+    if(out.length && out[out.length-1][0]===lang) out[out.length-1][1] += " " + t; else out.push([lang, t]);
+  });
+  // đoạn tiếng Anh chỉ là dấu câu lẻ → gộp vào tiếng Việt
+  return out.filter(s=>s[1].replace(/[^\p{L}\p{N}]/gu,"").length>0);
+}
+
+/* âm thanh nhỏ */
+let audioCtx = null;
+function unlockAudio(){ try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){} }
+function tone(f1,f2,type="sine",vol=.22,dur=.3){
+  try{ unlockAudio();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain(), t=audioCtx.currentTime;
+    o.type=type; o.frequency.setValueAtTime(f1,t); o.frequency.setValueAtTime(f2,t+dur*.3);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t+dur+.02);
+  }catch(e){}
+}
+const ting = ()=> tone(880,1320); const buzz = ()=> tone(220,160,"triangle",.18);
+function confetti(set=["🎉","⭐","🌟","🎈","💖","✨"]){
+  for(let i=0;i<22;i++){ const s=document.createElement("span"); s.className="confetti"; s.textContent=set[i%set.length];
+    s.style.left=Math.random()*100+"vw"; s.style.animationDelay=Math.random()*.4+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),2200); }
+}
+
+/* ================= Nhận giọng nói (bố mẹ bật) ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let currentRec = null;
+function listen(){
+  return new Promise(resolve=>{
+    let r; try{ r = new SR(); }catch(e){ resolve({alts:[],err:"service-not-allowed"}); return; }
+    r.lang="en-US"; r.interimResults=true; r.maxAlternatives=5; r.continuous=false;
+    let finals=[], interim="", done=false;
+    const finish = err=>{ if(done) return; done=true; clearTimeout(timer); currentRec=null; try{r.abort()}catch(e){}
+      const alts = finals.length?finals:(interim?[interim]:[]); resolve({alts, err: alts.length?null:(err||"no-speech")}); };
+    r.onresult = e=>{ interim=""; for(let i=0;i<e.results.length;i++){ const res=e.results[i];
+        if(res.isFinal) for(let j=0;j<res.length;j++) finals.push(res[j].transcript); else interim+=res[0].transcript; }
+      const h=document.getElementById("heard"); if(h) h.textContent = "👂 " + (interim||finals[0]||""); };
+    r.onerror = e=> finish(e.error); r.onend = ()=> finish();
+    const timer = setTimeout(()=>{ try{r.stop()}catch(e){} }, 6500);
+    try{ r.start(); currentRec=r; }catch(e){ finish("service-not-allowed"); }
+  });
+}
+const norm = t => (t||"").toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/'/g,"").split(/\s+/).filter(Boolean);
+const FILLER = new Set(["a","an","the","my","your","is","are","am","on","in","to","for","please","its","it","i","im"]);
+const NUMW = {"1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve"};
+const SOUNDS_LIKE = {kat:"cat",cut:"cat",dock:"duck",fist:"fish",bowl:"ball",bull:"ball",hut:"hat",rum:"run",dents:"dance",clip:"clap",cole:"cold",yummi:"yummy",walter:"water",melk:"milk",hog:"hug",sink:"sing"};
+function matchSpoken(l, alts){
+  let best = null;
+  alts.forEach(a=>{
+    const ws = norm(a).map(w=>NUMW[w]||SOUNDS_LIKE[w]||w);
+    const has = k => ws.some(w=> w===k || w===k+"s" || w+"s"===k || (k.length>4 && w.startsWith(k.slice(0,4))));
+    l.items.forEach(it=>{
+      let keys = norm(it.w).filter(k=>!FILLER.has(k)); if(!keys.length) keys = norm(it.w);
+      if(!keys.every(has)) return;
+      const all = norm(sentenceOf(l,it)).filter(k=>!FILLER.has(k));
+      const score = all.every(has) ? 3 : 2;
+      if(!best || score>best.score) best = {it, score, heard:a};
+    });
+  });
+  return best;
+}
+
+/* ================= Điều hướng ================= */
+const app = document.getElementById("app");
+function route(){
+  closeExplain();
+  token++; synth && synth.cancel(); if(currentRec){ try{currentRec.abort()}catch(e){} }
+  const h = location.hash.slice(1);
+  let m;
+  if((m = h.match(/^l-(\w+)$/)) && byId(m[1])) renderLesson(byId(m[1]));
+  else if((m = h.match(/^play-(\w+)$/)) && byId(m[1])) renderQuiz(byId(m[1]));
+  else if(h==="abc") renderABC();
+  else if(h==="parent") renderParent();
+  else renderHome();
+  if(!/^unit-/.test(h)) window.scrollTo({top:0});
+}
+window.addEventListener("hashchange", route);
+document.getElementById("homeBtn").onclick = ()=>{ location.hash = "home"; };
+
+(function(){
+  const btn = document.getElementById("parentBtn"), fill = document.getElementById("holdFill");
+  let t=null, start=0, raf=0;
+  const stop = ()=>{ clearTimeout(t); cancelAnimationFrame(raf); fill.style.width="0"; };
+  const tick = ()=>{ fill.style.width = Math.min(100,(Date.now()-start)/20)+"%"; raf=requestAnimationFrame(tick); };
+  btn.addEventListener("pointerdown", e=>{ e.preventDefault(); start=Date.now(); tick(); t=setTimeout(()=>{ stop(); location.hash="parent"; },2000); });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev, stop));
+  btn.addEventListener("contextmenu", e=>e.preventDefault());
+})();
+
+/* ================= Mục lục (trang chủ) ================= */
+const lessonsOf = u => LESSONS.filter(l=>l.unit===u);
+function nextLesson(){
+  const last = store.get("last", null);
+  if(last && byId(last) && !stickers[last]) return byId(last);
+  return LESSONS.find(l=>!stickers[l.id]) || LESSONS[0];
+}
+function renderHome(){
+  const nxt = nextLesson(), total = LESSONS.length, got = LESSONS.filter(l=>stickers[l.id]).length;
+  app.innerHTML = `
+  <div class="panel">
+    <div class="hello">
+      <div class="mochi-big" id="homeMochi">${mochiSVG()}</div>
+      <div class="bubble">Hi! I am Mochi. 👋<br>Let's learn English!</div>
+    </div>
+    <div class="toc-top">
+      <button class="big-btn b-play" id="contBtn">▶ Học tiếp: ${esc(nxt.label)} · ${esc(nxt.title)}</button>
+      <div class="progress"><b>${got}</b>/${total} bài có sticker ⭐</div>
+    </div>
+    <input class="search" id="search" type="search" placeholder="🔍 Tìm bài: số Day (vd 35) hoặc từ tiếng Anh (vd colour)" autocomplete="off">
+    <div class="chips">${UNITS.map(u=>`<a class="chip" href="#unit-${u[0]}">${u[1]} ${esc(u[2])}</a>`).join("")}</div>
+    <div id="units">${renderUnits("")}</div>
+  </div>`;
+  document.getElementById("contBtn").onclick = ()=>{ unlockAudio(); location.hash = "l-"+nxt.id; };
+  const s = document.getElementById("search");
+  s.oninput = ()=>{ document.getElementById("units").innerHTML = renderUnits(s.value.trim().toLowerCase()); bindCards(); };
+  bindCards();
+  const mo = document.getElementById("homeMochi");
+  mo.onclick = ()=>{ unlockAudio(); const svg=mo.firstElementChild; svg.classList.remove("m-jump"); void mo.offsetWidth; svg.classList.add("m-jump");
+    speakSeq([{text:"Hi! I am Mochi."},{text:"Let's learn English!"}]); };
+  const h = location.hash.slice(1);
+  if(/^unit-/.test(h)){ const el = document.getElementById(h); el && el.scrollIntoView({block:"start"}); }
+}
+function lessonMatches(l, q){
+  if(!q) return true;
+  if(/^\d+$/.test(q)) return String(l.day||"")===q || l.id==="w"+q;
+  const hay = [l.title,l.vn,l.rule,...l.items.map(i=>i.w+" "+i.vi)].join(" ").toLowerCase();
+  return hay.includes(q);
+}
+function renderUnits(q){
+  let html = "";
+  UNITS.forEach(([uid,icon,name,sub])=>{
+    if(uid==="abc"){
+      if(q && !("abc chữ cái alphabet 1".includes(q))) return;
+      html += `<section class="unit" id="unit-abc"><h2><span>${icon}</span>${esc(name)} <small>${esc(sub)}</small></h2>
+        <div class="lcards"><button class="lcard" data-go="abc"><span class="lnum">Day 1</span><span class="lpic">🔤</span>
+        <span class="lt">A B C</span><span class="lv">Bảng chữ cái</span></button></div></section>`;
+      return;
+    }
+    const ls = lessonsOf(uid).filter(l=>lessonMatches(l,q));
+    if(!ls.length) return;
+    const done = lessonsOf(uid).filter(l=>stickers[l.id]).length;
+    html += `<section class="unit" id="unit-${uid}"><h2><span>${icon}</span>${esc(name)} <small>${esc(sub)} · ${done}/${lessonsOf(uid).length} ⭐</small></h2>
+      <div class="lcards">${ls.map(l=>`
+        <button class="lcard ${stickers[l.id]?"done":seen[l.id]?"seen":""}" data-go="l-${l.id}">
+          <span class="lnum">${esc(l.label)}</span>
+          <span class="lpic">${l.pic}</span>
+          <span class="lt">${esc(l.title)}</span>
+          <span class="lv">${esc(l.vn)}</span>
+          <span class="lst">${stickers[l.id]?l.sticker:seen[l.id]?"✓":""}</span>
+        </button>`).join("")}</div></section>`;
+  });
+  return html || `<p class="note">Không tìm thấy bài nào. Thử số Day khác hoặc từ khác nhé.</p>`;
+}
+function bindCards(){ app.querySelectorAll("[data-go]").forEach(b=> b.onclick = ()=>{ unlockAudio(); location.hash = b.dataset.go; }); }
+
+/* ================= Trang bài học ================= */
+function renderLesson(l){
+  let cur = null;
+  store.set("last", l.id);
+  const seenSet = new Set(seen[l.id]||[]);
+  const micOn = settings.mic && !!SR;
+  const idx = LESSONS.indexOf(l), prev = LESSONS[idx-1], next = LESSONS[idx+1];
+  app.innerHTML = `
+  <div class="panel">
+    <div class="day-head">
+      <button class="icon-btn small" id="tocBtn" title="Mục lục">☰</button>
+      <span class="num">${esc(l.label)}</span><b class="ltitle">${esc(l.title)}</b><span class="tag">${esc(l.rule)}</span>
+    </div>
+    <div class="stage" id="stage">
+      <div class="mochi-wrap" id="mochi">${mochiSVG()}</div>
+      <div class="show"><div class="obj" id="obj">❔</div></div>
+    </div>
+    <div class="qline" id="qline"></div>
+    <div class="strip" id="strip" role="button" aria-label="Nghe câu"></div>
+    <div class="aline" id="aline"></div>
+    <div class="vi-line" id="viLine"></div>
+    <div class="cards">
+      ${l.items.map((it,i)=>`<button class="card" data-i="${i}"><span class="e${[...it.e].length>2?" multi":""}">${it.e}</span><span class="t">${esc(it.w)}</span></button>`).join("")}
+    </div>
+    <div class="heard" id="heard"></div>
+    <div class="acts">
+      ${micOn?`<button class="big-btn b-say" id="sayBtn">🎤 Bé nói</button>`:""}
+      <button class="big-btn b-sun" id="explainBtn">💡 Mochi giải thích</button>
+      <button class="big-btn b-play" id="playBtn">🎮 Chơi</button>
+    </div>
+    <div class="acts nav">
+      ${prev?`<button class="big-btn b-white" id="prevBtn">← ${esc(prev.label)}</button>`:""}
+      <button class="big-btn b-white" id="tocBtn2">☰ Mục lục</button>
+      ${next?`<button class="big-btn b-white" id="nextBtn">${esc(next.label)} →</button>`:""}
+    </div>
+  </div>`;
+  const strip = document.getElementById("strip"), obj = document.getElementById("obj"), mochi = document.getElementById("mochi");
+
+  function drawStrip(it){
+    const qEl = document.getElementById("qline"), aEl = document.getElementById("aline");
+    if(!it){
+      strip.innerHTML = l.frame.filter(Boolean).map(p=> p==="{x}" ? `<span class="slot">❔</span>` :
+        p.split(" ").filter(Boolean).map(w=>`<span class="w${/^[.!?,]$/.test(w)?" p":""}">${esc(w)}</span>`).join(" ")).join(" ");
+      qEl.textContent = l.ask ? "💬 " + l.ask[0] : ""; aEl.textContent = "";
+      document.getElementById("viLine").textContent = "";
+      return;
+    }
+    const s = sentenceOf(l,it), toks = s.split(" ");
+    let kk = norm(it.w).filter(k=>!FILLER.has(k)); if(!kk.length) kk = norm(it.w);
+    const keys = new Set(kk);
+    const flags = toks.map(t=> norm(t).some(k=>keys.has(k)));
+    const f0 = flags.indexOf(true), f1 = flags.lastIndexOf(true);
+    strip.innerHTML = toks.map((t,i)=>{
+      const isSlot = f0>=0 && i>=f0 && i<=f1;
+      const pre = i===f0 ? `<span class="slotpic">${it.e}</span>` : "";
+      return pre + `<span class="w${isSlot?" slotw":""}">${esc(t)}</span>`;
+    }).join(" ");
+    const q = qOf(l,it), a = aOf(l,it);
+    qEl.textContent = q ? "💬 " + q : "";
+    aEl.textContent = a ? "↪ " + a : "";
+    document.getElementById("viLine").textContent = settings.vi ? viOf(l,it) + (a ? " — " + aViOf(l,it) : "") : "";
+  }
+  function react(it){
+    obj.style.transform = "scale(.3)"; obj.textContent = it.e;
+    obj.classList.toggle("multi", [...it.e].length>2);
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{ obj.style.transform = `scale(${it.scale||1})`; }));
+    const svg = mochi.firstElementChild; const anim = it.anim || "m-bounce";
+    svg.className.baseVal = ""; void mochi.offsetWidth; svg.classList.add(anim);
+    if(it.fx) for(let k=0;k<5;k++){ const f=document.createElement("span"); f.className="float"; f.textContent=it.fx;
+      f.style.left=(20+Math.random()*60)+"%"; f.style.top=(30+Math.random()*40)+"%"; f.style.animationDelay=(k*.15)+"s";
+      document.getElementById("stage").appendChild(f); setTimeout(()=>f.remove(),2200); }
+  }
+  function choose(i, quiet){
+    cur = l.items[i];
+    app.querySelectorAll(".card").forEach((c,k)=>c.classList.toggle("sel",k===i));
+    drawStrip(cur); react(cur);
+    seenSet.add(cur.w); seen[l.id] = [...seenSet]; store.set("seen", seen);
+    if(!quiet) speakCur();
+  }
+  function speakCur(){
+    if(!cur){ speakSeq([{text: l.ask ? l.ask[0] : (l.hello || "Tap a picture!")}]); return; }
+    const q = qOf(l,cur), a = aOf(l,cur), s = sentenceOf(l,cur);
+    const words = [...strip.querySelectorAll(".w")];
+    let p = 0; const spans = words.map(w=>{ const st=s.indexOf(w.textContent,p); p = st<0?p:st+w.textContent.length; return {w,s:st}; });
+    const items = [];
+    if(q && q!==s) items.push({text:q, pitch:1.3, gap:450, onstart:()=>document.getElementById("qline").classList.add("on"), onend:()=>document.getElementById("qline").classList.remove("on")});
+    items.push({ text:s, gap: a?450:300,
+      onstart:()=> strip.classList.add("speaking"),
+      onboundary:e=>{ spans.forEach(o=>o.w.classList.remove("on")); const hit=[...spans].reverse().find(o=>o.s>=0 && e.charIndex>=o.s); hit && hit.w.classList.add("on"); },
+      onend:()=>{ strip.classList.remove("speaking"); spans.forEach(o=>o.w.classList.remove("on")); } });
+    if(a) items.push({text:a, pitch:.95, onstart:()=>document.getElementById("aline").classList.add("on"), onend:()=>document.getElementById("aline").classList.remove("on")});
+    speakSeq(items);
+  }
+  drawStrip(null);
+  app.querySelectorAll(".card").forEach(c=> c.onclick = ()=>{ unlockAudio(); choose(+c.dataset.i); });
+  strip.onclick = ()=>{ unlockAudio(); speakCur(); };
+  document.getElementById("playBtn").onclick = ()=>{ unlockAudio(); location.hash = "play-"+l.id; };
+  document.getElementById("explainBtn").onclick = ()=>{ unlockAudio(); openExplain(l, i=>choose(i)); };
+  ["tocBtn","tocBtn2"].forEach(id=> document.getElementById(id).onclick = ()=>{ location.hash = "unit-"+l.unit; });
+  const pb = document.getElementById("prevBtn"); if(pb) pb.onclick = ()=>{ location.hash = "l-"+prev.id; };
+  const nb = document.getElementById("nextBtn"); if(nb) nb.onclick = ()=>{ location.hash = "l-"+next.id; };
+  const sb = document.getElementById("sayBtn");
+  if(sb) sb.onclick = async ()=>{
+    unlockAudio();
+    if(currentRec){ try{currentRec.stop()}catch(e){} return; }
+    token++; synth.cancel();
+    const heard = document.getElementById("heard");
+    heard.textContent = "👂 Mochi đang nghe…"; sb.classList.add("listening"); ting(); await sleep(300);
+    const res = await listen(); sb.classList.remove("listening");
+    if(res.err){ heard.textContent = res.err==="no-speech" ? "Mochi chưa nghe thấy. Bé nói to hơn nhé! 🙉" : "Micro chưa dùng được (bố mẹ xem trong 🔒)."; return; }
+    const m = matchSpoken(l, res.alts);
+    if(!m){ heard.textContent = `Bé nói: “${res.alts[0]}” — thử lại nhé! 💪`; buzz(); return; }
+    choose(l.items.indexOf(m.it), true);
+    heard.textContent = (m.score===3 ? "⭐⭐⭐ Giỏi quá! " : "⭐⭐ Tốt lắm! Nói cả câu nhé: ") + sentenceOf(l,m.it);
+    if(m.score===3) confetti(["⭐","🌟","✨"]);
+    await sayMax([{text: m.score===3 ? pick(["Great job!","Excellent!","Wow!"]) : "Good!", gap:150},{text:sentenceOf(l,m.it)}], 6000);
+  };
+  setTimeout(()=>{ if(location.hash==="#l-"+l.id) speakCur(); }, 400);
+}
+
+/* ================= Mochi giải thích (tiếng Việt) ================= */
+function explainOf(l){
+  if(l.explain) return l.explain;
+  const ex = l.items[0], ex2 = l.items[2];
+  const q = qOf(l,ex), a = aOf(l,ex), s = sentenceOf(l,ex);
+  const talk = [];
+  talk.push([["vi", l.why + " bé dùng mẫu câu này."]]);
+  if(q && q!==s) talk.push([["vi","Khi bạn hỏi:"],["en", q],["vi","bé trả lời:"],["en", s],["vi", viOf(l,ex)]]);
+  else talk.push([["vi","Ví dụ:"],["en", s],["vi", viOf(l,ex)]]);
+  if(a) talk.push([["vi","Bạn sẽ đáp lại:"],["en", a],["vi", aViOf(l,ex)]]);
+  talk.push([["vi","Bé chỉ cần đổi từ trong ô màu vàng là có câu mới, như:"],["en", sentenceOf(l,ex2)],["vi", viOf(l,ex2)]]);
+  talk.push(segments(l.act));
+  return {blocks:l.blocks, ex:0, talk};
+}
+function openExplain(l, onTry){
+  const E = explainOf(l), ex = l.items[E.ex];
+  closeExplain();
+  const ov = document.createElement("div"); ov.className = "explain"; ov.id = "explain";
+  ov.innerHTML = `
+  <div class="ex-panel" role="dialog" aria-label="Mochi giải thích">
+    <div class="ex-head"><div class="ex-mochi" id="exMochi">${mochiSVG()}</div><h2>Mochi giải thích</h2>
+      <button class="x" id="exClose" aria-label="Đóng">✕</button></div>
+    <div class="formula">
+      ${E.blocks.map(([en,vi],k)=>`${k?'<span class="plus">+</span>':""}<div class="blk ${en==="❔"?"q":""}"><b>${esc(en)}</b><small>${esc(vi)}</small></div>`).join("")}
+    </div>
+    <div class="formula ex-row"><span class="eq">👉</span>
+      <div class="blk ok"><b>${esc(sentenceOf(l,ex))}</b><small>${ex.e} ${esc(viOf(l,ex))}</small></div>
+    </div>
+    <div class="ex-text">
+      ${E.talk.map((para,pi)=>`<p>${para.map(([lang,t],si)=>`<span class="seg ${lang}" data-p="${pi}" data-s="${si}">${esc(t)}</span>`).join(" ")}</p>`).join("")}
+    </div>
+    ${l.note ? `<p class="note">📝 ${esc(l.note)}</p>` : ""}
+    ${viVoice || IS_APPLE_MOBILE ? "" : `<p class="note">Máy này chưa có giọng đọc tiếng Việt, bố mẹ đọc giúp bé đoạn trên nhé.</p>`}
+    <div class="acts"><button class="big-btn b-sun" id="exAgain">🔁 Nghe lại</button><button class="big-btn b-play" id="exTry">✓ Bé thử nào!</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  const play = ()=>{
+    const segs = [...ov.querySelectorAll(".seg")];
+    const svg = document.getElementById("exMochi").firstElementChild;
+    const items = [];
+    E.talk.forEach((para,pi)=> para.forEach(([lang,t],si)=>{
+      const el = segs.find(s=>s.dataset.p==pi && s.dataset.s==si);
+      items.push({ text:t, lang, gap: si===para.length-1 ? 650 : 250,
+        onstart:()=>{ segs.forEach(s=>s.classList.remove("on")); el.classList.add("on"); el.scrollIntoView({block:"nearest",behavior:"smooth"}); svg.classList.add("m-talk"); },
+        onend:()=> el.classList.remove("on") });
+    }));
+    speakSeq(items, ()=> svg.classList.remove("m-talk"));
+  };
+  document.getElementById("exClose").onclick = closeExplain;
+  document.getElementById("exAgain").onclick = play;
+  document.getElementById("exTry").onclick = ()=>{ closeExplain(); onTry && onTry(E.ex); };
+  ov.addEventListener("click", e=>{ if(e.target===ov) closeExplain(); });
+  setTimeout(play, 250);
+}
+function closeExplain(){ const o = document.getElementById("explain"); if(o){ o.remove(); token++; synth && synth.cancel(); } }
+
+/* ================= Trò chơi: nghe câu → chọn hình (ôn xoắn ốc) ================= */
+function buildQuiz(l){
+  const idx = LESSONS.indexOf(l), prev = LESSONS.slice(0, idx);
+  const recent = prev.slice(-8);
+  const qs = [];
+  shuffle(l.items).slice(0, prev.length ? 3 : 5).forEach(it=> qs.push({l, it}));
+  shuffle(recent).slice(0, 2).forEach(pl=> qs.push({l:pl, it:pick(pl.items)}));
+  while(qs.length<5) qs.push({l, it:pick(l.items)});
+  return shuffle(qs).map(q=>{
+    const others = shuffle(q.l.items.filter(x=>x!==q.it && x.e!==q.it.e)).slice(0,2);
+    return {...q, opts: shuffle([q.it, ...others]), tries:0, done:false};
+  });
+}
+function quizItems(q){
+  const s = sentenceOf(q.l,q.it), qq = qOf(q.l,q.it), a = aOf(q.l,q.it), out = [];
+  if(qq && qq!==s) out.push({text:qq, pitch:1.3, gap:400});
+  out.push({text:s, gap:a?400:300}); if(a) out.push({text:a, pitch:.95});
+  return out;
+}
+function renderQuiz(l){
+  const g = {qs: buildQuiz(l), i:0, score:0, busy:false};
+  const show = ()=>{
+    const q = g.qs[g.i];
+    app.innerHTML = `
+    <div class="panel quiz">
+      <div class="dots">${g.qs.map((x,k)=>`<span class="dot ${k===g.i?"cur":x.done?(x.tries===1?"good":"ok"):""}"></span>`).join("")}</div>
+      ${q.l!==l?`<span class="tag">🔁 Ôn lại ${esc(q.l.label)}</span>`:`<span class="tag">${esc(l.label)}</span>`}
+      <div style="margin-top:12px"><button class="big-btn b-sky" id="listen">🔊 Nghe</button></div>
+      <div class="qcards">${q.opts.map((o,k)=>`<button class="qcard${[...o.e].length>2?" multi":""}" data-k="${k}">${o.e}<small></small></button>`).join("")}</div>
+    </div>`;
+    const play = ()=> speakSeq(quizItems(q));
+    document.getElementById("listen").onclick = play;
+    app.querySelectorAll(".qcard").forEach(c=> c.onclick = async ()=>{
+      if(g.busy) return; const o = q.opts[+c.dataset.k]; q.tries++;
+      if(o!==q.it){ c.classList.add("wrong"); buzz(); speakSeq([{text:"Oops! Listen again.",gap:200}, ...quizItems(q)]); return; }
+      g.busy = true; q.done = true; if(q.tries===1) g.score++;
+      c.classList.add("right"); c.querySelector("small").textContent = q.it.w; ting();
+      await sayMax([{text: q.tries===1 ? pick(["Yes!","Great!","Super!"]) : "Good!", gap:150},{text:sentenceOf(q.l,q.it), gap:400}], 6000);
+      g.busy = false; g.i++; g.i < g.qs.length ? show() : result();
+    });
+    setTimeout(()=>{ if(g.qs[g.i]===q) play(); }, 350);
+  };
+  const result = ()=>{
+    const pass = g.score >= 4, isNew = pass && !stickers[l.id];
+    if(pass){ stickers[l.id] = true; store.set("stickers", stickers); }
+    const idx = LESSONS.indexOf(l), next = LESSONS[idx+1];
+    app.innerHTML = `
+    <div class="panel quiz result">
+      <div class="big">${pass ? l.sticker : "💪"}</div>
+      <h2 style="font-family:Fredoka,sans-serif;font-size:34px;margin:8px 0">${"⭐".repeat(g.score)}${"☆".repeat(g.qs.length-g.score)}</h2>
+      <p style="font-weight:800;font-size:20px">${pass ? (isNew ? "Bé nhận được sticker mới!" : "Giỏi quá!") : "Gần được rồi! Chơi lại nhé!"}</p>
+      <div class="acts">
+        <button class="big-btn b-play" id="again">🔁 Chơi lại</button>
+        <button class="big-btn b-white" id="back">← ${esc(l.label)}</button>
+        ${pass && next ? `<button class="big-btn b-sky" id="nxt">${esc(next.label)} →</button>` : ""}
+        <button class="big-btn b-white" id="home">☰ Mục lục</button>
+      </div>
+    </div>`;
+    if(pass) confetti();
+    sayMax([{text: pass ? "Well done! Here is a sticker for you!" : "Nice try! Let's play again!"}], 6000);
+    document.getElementById("again").onclick = ()=> renderQuiz(l);
+    document.getElementById("back").onclick = ()=>{ location.hash = "l-"+l.id; };
+    document.getElementById("home").onclick = ()=>{ location.hash = "unit-"+l.unit; };
+    const nx = document.getElementById("nxt"); if(nx) nx.onclick = ()=>{ location.hash = "l-"+next.id; };
+  };
+  show();
+}
+
+/* ================= Bảng chữ cái ================= */
+function renderABC(){
+  app.innerHTML = `
+  <div class="panel">
+    <div class="day-head"><button class="icon-btn small" id="tocBtn">☰</button><span class="num">Day 1</span><b class="ltitle">A B C</b><span class="tag">Bảng chữ cái</span></div>
+    <div class="abc-show" id="abcShow"><span class="abc-big">A</span><span class="abc-pic">🍎</span><span class="abc-word">apple</span></div>
+    <div class="abc-grid">${ABC.map((a,i)=>`<button class="abc" data-i="${i}"><b>${a[0]}</b><small>${a[3]}</small></button>`).join("")}</div>
+    <div class="acts"><button class="big-btn b-sun" id="abcAll">🔤 Đọc cả bảng</button><button class="big-btn b-white" id="tocBtn2">☰ Mục lục</button>
+      <button class="big-btn b-white" id="abcNext">${esc(LESSONS.find(l=>l.unit!=="start").label)} →</button></div>
+  </div>`;
+  const show = i=>{ const a=ABC[i]; document.getElementById("abcShow").innerHTML = `<span class="abc-big">${a[0]}${a[0].toLowerCase()}</span><span class="abc-pic">${a[3]}</span><span class="abc-word">${esc(a[2])}</span>`;
+    app.querySelectorAll(".abc").forEach((b,k)=>b.classList.toggle("sel",k===i)); };
+  app.querySelectorAll(".abc").forEach(b=> b.onclick = ()=>{ unlockAudio(); const a = ABC[+b.dataset.i]; show(+b.dataset.i);
+    speakSeq([{text:a[1]+".", gap:250},{text:`${a[1]}, is for ${a[2]}.`}]); });
+  document.getElementById("abcAll").onclick = ()=>{ unlockAudio();
+    speakSeq(ABC.map((a,i)=>({text:a[1], gap:200, onstart:()=>show(i)}))); };
+  ["tocBtn","tocBtn2"].forEach(id=> document.getElementById(id).onclick = ()=>{ location.hash = "unit-abc"; });
+  document.getElementById("abcNext").onclick = ()=>{ location.hash = "l-"+LESSONS.find(l=>l.unit!=="start").id; };
+}
+
+/* ================= Khu vực bố mẹ ================= */
+function renderVoiceSelect(){
+  const sel = document.getElementById("voiceSel"); if(!sel) return;
+  sel.innerHTML = `<option value="sys">📱 Giọng mặc định của máy</option>` +
+    enVoices.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/Microsoft |Online |\(Natural\)/g,"").trim())} · ${esc(v.lang)}</option>`).join("");
+  sel.value = enVoice ? enVoice.name : "sys";
+}
+function renderParent(){
+  app.innerHTML = `
+  <div class="panel parent">
+    <h2>👨‍👩‍👧 Khu vực bố mẹ</h2>
+    <p class="note">Trang này dành cho bố mẹ. Bé dùng mục lục và các bài học, không cần đọc chữ.</p>
+    <section>
+      <label>Giọng đọc</label>
+      <select id="voiceSel"></select>
+      <p class="note">Trên iPad/iPhone nên chọn “Giọng mặc định của máy”, rồi đặt giọng tiếng Anh (ví dụ Ava – Nâng cao) trong Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói.</p>
+      <label style="margin-top:10px">Tốc độ</label>
+      <select id="rateSel"><option value="0.55">🐢 Rất chậm</option><option value="0.72">🐰 Chậm</option><option value="0.9">🦌 Vừa</option></select>
+    </section>
+    <section>
+      <label class="switch"><input type="checkbox" id="viChk"> Hiện nghĩa tiếng Việt dưới câu</label>
+      <label class="switch"><input type="checkbox" id="micChk" ${SR?"":"disabled"}> Bật nút “🎤 Bé nói”</label>
+      <p class="note">${SR
+        ? "Khi bé nói, giọng của bé được trình duyệt gửi lên máy chủ nhận dạng giọng nói (Apple hoặc Google) để chuyển thành chữ. Trang này không lưu giọng nói. Máy nhận dạng được làm cho người lớn nên đôi khi nghe nhầm giọng trẻ nhỏ — hãy khen cả khi bé cố gắng."
+        : "Trình duyệt này chưa hỗ trợ nhận giọng nói."}
+        Lưu ý: khung xem trong Claude chặn micro; cần mở trang trực tiếp bằng Safari/Chrome.</p>
+    </section>
+    <section>
+      <label>Chương trình học và gợi ý dùng ngoài đời</label>
+      <p class="note">Các bài “Day 16 – 60” đi theo đúng thứ tự mẫu câu của sách, nhưng câu ví dụ là câu mới để bé luyện thêm. Bé học sách bài nào thì mở bài cùng số ở đây.</p>
+      ${UNITS.filter(u=>u[0]!=="abc").map(([uid,icon,name,sub])=>`
+        <details ${uid==="start"?"open":""}><summary>${icon} ${esc(name)} <small>${esc(sub)}</small></summary>
+        <table class="plan"><tr><th>Bài</th><th>Mẫu câu</th><th>Gợi ý cho bố mẹ</th></tr>
+        ${lessonsOf(uid).map(l=>`<tr><td>${esc(l.label)} ${stickers[l.id]?l.sticker:""}</td><td><b>${esc(l.rule)}</b><br><span style="color:var(--muted)">${esc(l.vn)}</span>${l.note?`<br><span style="color:var(--muted);font-size:13px">${esc(l.note)}</span>`:""}<br>
+          <span style="color:var(--muted);font-size:13px">${l.items.map(it=>esc(it.w)+" – "+esc(it.vi)).join(", ")}</span></td><td>${esc(l.tip)}</td></tr>`).join("")}
+        </table></details>`).join("")}
+      <p class="note">Mỗi ngày 10–15 phút là đủ, ngồi cùng bé. Trò chơi của mỗi bài luôn trộn 2 câu của các bài trước để ôn lại.</p>
+    </section>
+    <section>
+      <label>Tiến độ</label>
+      <p>Sticker đã có: <b>${LESSONS.filter(l=>stickers[l.id]).length}/${LESSONS.length}</b></p>
+      <p class="note">Tiến độ chỉ lưu trong trình duyệt trên máy này.</p>
+      <button class="big-btn b-white" id="resetBtn" style="font-size:16px">🗑 Xoá tiến độ</button>
+      <span id="resetMsg" style="margin-left:8px;font-weight:700"></span>
+    </section>
+    <div class="acts"><button class="big-btn b-play" id="doneBtn">✓ Xong, về cho bé</button></div>
+  </div>`;
+  renderVoiceSelect();
+  const vs = document.getElementById("voiceSel");
+  vs.onchange = ()=>{ settings.voice = vs.value; enVoice = vs.value==="sys" ? null : enVoices.find(v=>v.name===vs.value)||null; saveSettings(); speakSeq([{text:"Hi! I am Mochi."}]); };
+  const rs = document.getElementById("rateSel"); rs.value = String(settings.rate);
+  rs.onchange = ()=>{ settings.rate = +rs.value; saveSettings(); speakSeq([{text:"I like bananas."}]); };
+  const vc = document.getElementById("viChk"); vc.checked = settings.vi; vc.onchange = ()=>{ settings.vi = vc.checked; saveSettings(); };
+  const mc = document.getElementById("micChk"); mc.checked = settings.mic && !!SR; mc.onchange = ()=>{ settings.mic = mc.checked; saveSettings(); };
+  let armed = false;
+  document.getElementById("resetBtn").onclick = ()=>{
+    const msg = document.getElementById("resetMsg");
+    if(!armed){ armed = true; msg.textContent = "Bấm lần nữa để xoá hẳn."; setTimeout(()=>{ armed=false; msg.textContent=""; }, 4000); return; }
+    Object.keys(stickers).forEach(k=>delete stickers[k]); Object.keys(seen).forEach(k=>delete seen[k]);
+    store.set("stickers",stickers); store.set("seen",seen); msg.textContent = "Đã xoá."; armed = false;
+  };
+  document.getElementById("doneBtn").onclick = ()=>{ location.hash = "home"; };
+}
+
+route();
+
+</script>
+</body>
+</html>
